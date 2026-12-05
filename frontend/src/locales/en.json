@@ -1,9 +1,9 @@
 {
   "meta": {
-    "siteName": "Awadh Kisan Seva",
+    "siteName": "Narendra Krishi",
     "tagline": "Kisan Ki Pragati, Pradesh Ki Samriddhi",
     "orgShort": "Uttar Pradesh",
-    "orgFull": "Awadh Kisan Seva — Digital Agriculture Support Platform for Uttar Pradesh",
+    "orgFull": "Narendra Krishi — Digital Agriculture Support Platform for Uttar Pradesh",
     "independentNotice": "Digital Agriculture & Farmer Support Platform"
   },
   "a11y": {
@@ -82,7 +82,7 @@
   "hero": {
     "badge": "Verified Digital Agriculture Support Platform",
     "heading": "Progress of Farmers, Prosperity of Uttar Pradesh",
-    "subheading": "Complete digital agriculture support platform for farmers across all 75 districts of Uttar Pradesh. Verified crop guidance, pest management, daily mandi prices, agro-weather advisories, and government schemes based on scientific agronomy.",
+    "subheading": "Complete digital agriculture support platform for farmers across all 75 districts of Uttar Pradesh. Verified crop guidance, pest management, agro-weather advisories, and government schemes based on scientific agronomy.",
     "exploreCrops": "Explore Crops",
     "consultExpert": "Ask an Expert",
     "mandiPrices": "Today's Mandi Prices",
@@ -127,14 +127,14 @@
     "askExpertBtn": "Ask a Question Now (Free)"
   },
   "footer": {
-    "aboutDesc": "Digital agriculture support platform providing reliable crop guidance, weather forecasts, mandi prices, and government schemes for farmers across all 75 districts of Uttar Pradesh.",
+    "aboutDesc": "Digital agriculture support platform providing reliable crop guidance, weather forecasts, soil health tools, and government schemes for farmers across all 75 districts of Uttar Pradesh.",
     "quickLinks": "Quick Links",
     "services": "Farmer Services",
     "officialPortals": "Official Portals & Institutes",
     "helplineTitle": "Kisan Call Centre (Toll-Free)",
     "helplineHours": "6:00 AM to 10:00 PM Daily",
-    "disclaimer": "Important Notice: Awadh Kisan Seva is dedicated to supporting farmers with verified agricultural information, market prices, and official scheme links.",
-    "developedFor": "Awadh Kisan Seva",
+    "disclaimer": "Important Notice: Narendra Krishi is dedicated to supporting farmers with verified agricultural information, crop advisories, and official scheme links.",
+    "developedFor": "Narendra Krishi",
     "privacy": "Privacy Policy",
     "terms": "Terms & Conditions",
     "disclaimerLink": "Disclaimer",
@@ -145,7 +145,7 @@
     "adminLogin": "Admin Login"
   },
   "common": {
-    "searchPlaceholder": "Search crops, diseases, mandi prices, schemes...",
+    "searchPlaceholder": "Search crops, diseases, schemes, weather...",
     "search": "Search",
     "filter": "Filter",
     "all": "All",

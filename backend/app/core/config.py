@@ -16,9 +16,9 @@ class Settings(BaseSettings):
     smtp_username: str = "upkisansewa@gmail.com"
     smtp_password: str = "nmysoppfjogdukgt"
     email_api_key: str = "nmysoppfjogdukgt"
-    email_from: str = "Awadh Kisan Seva <upkisansewa@gmail.com>"
+    email_from: str = "Narendra Krishi <upkisansewa@gmail.com>"
     contact_email: str = "upkisansewa@gmail.com"
-    app_name: str = "Awadh Kisan Seva"
+    app_name: str = "Narendra Krishi"
     
     # Admin Credentials
     admin_email: str = "akhil78026@gmail.com"

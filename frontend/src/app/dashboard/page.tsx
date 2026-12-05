@@ -344,19 +344,19 @@ export default function FarmerDashboard() {
               </div>
             </div>
 
-            <div className="bg-white p-4 rounded-xl border border-[#e5e7eb] shadow-xs flex items-center gap-3">
+            <Link href="/schemes" className="bg-white p-4 rounded-xl border border-[#e5e7eb] shadow-xs flex items-center gap-3 hover:border-[#86efac] transition-colors">
               <div className="p-3 bg-[#fef3c7] text-[#92400e] rounded-xl">
                 <TrendingUp className="size-6" />
               </div>
               <div>
                 <span className="text-xs text-[#6b7280] font-semibold">
-                  {lang === "hi" ? "आज का मंडी भाव" : "Today Mandi Rate"}
+                  {lang === "hi" ? "सरकारी योजनाएं" : "Govt Schemes"}
                 </span>
                 <p className="text-xl font-black text-[#92400e]">
-                  ₹2,475/{lang === "hi" ? "कुंतल" : "Quintal"}
+                  {lang === "hi" ? "PM-Kisan / अनुदान" : "PM-Kisan / Aid"}
                 </p>
               </div>
-            </div>
+            </Link>
           </div>
 
           {/* Registered Crops List */}

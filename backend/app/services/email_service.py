@@ -1,4 +1,4 @@
-"""Branded Email Service for Awadh Kisan Seva OTP Delivery & Notifications."""
+"""Branded Email Service for Narendra Krishi OTP Delivery & Notifications."""
 
 import email.message
 import hashlib
@@ -14,13 +14,13 @@ from app.core.config import settings
 
 
 def generate_otp_email_html(otp_code: str, farmer_name: str) -> str:
-    """Generate responsive branded HTML email template for Awadh Kisan Seva."""
+    """Generate responsive branded HTML email template for Narendra Krishi."""
     return f"""<!DOCTYPE html>
 <html lang="hi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>अवध किसान सेवा - ईमेल सत्यापन</title>
+  <title>नरेंद्र कृषि - ईमेल सत्यापन</title>
   <style>
     body {{
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -121,14 +121,14 @@ def generate_otp_email_html(otp_code: str, farmer_name: str) -> str:
   <div class="email-container">
     <div class="header">
       <div style="font-size: 36px; line-height: 1;">🌱</div>
-      <h1>अवध किसान सेवा (Awadh Kisan Seva)</h1>
+      <h1>नरेंद्र कृषि (Narendra Krishi)</h1>
       <p>किसान की प्रगति, प्रदेश की समृद्धि • सम्पूर्ण उत्तर प्रदेश</p>
     </div>
     
     <div class="content">
       <div class="greeting">नमस्ते {farmer_name},</div>
       <div class="instruction">
-        अवध किसान सेवा पोर्टल पर आपके किसान पंजीकरण हेतु 6-अंकीय ईमेल सत्यापन कोड (OTP) नीचे दिया गया है:
+        नरेंद्र कृषि पोर्टल पर आपके किसान पंजीकरण हेतु 6-अंकीय ईमेल सत्यापन कोड (OTP) नीचे दिया गया है:
       </div>
       
       <div class="otp-box">
@@ -140,7 +140,7 @@ def generate_otp_email_html(otp_code: str, farmer_name: str) -> str:
       </div>
       
       <div class="security-warning">
-        🔒 <strong>सुरक्षा सूचना:</strong> यह OTP गोपनीय है। कृपया इसे किसी के साथ साझा न करें। अवध किसान सेवा का कोई भी प्रतिनिधि आपसे कभी भी OTP नहीं मांगता।
+        🔒 <strong>सुरक्षा सूचना:</strong> यह OTP गोपनीय है। कृपया इसे किसी के साथ साझा न करें। नरेंद्र कृषि का कोई भी प्रतिनिधि आपसे कभी भी OTP नहीं मांगता।
       </div>
     </div>
     
@@ -157,14 +157,14 @@ def generate_otp_email_html(otp_code: str, farmer_name: str) -> str:
 def send_email_otp(to_email: str, farmer_name: str, otp_code: str) -> dict[str, Any]:
     """Send branded OTP email via configured Gmail SMTP with fallback delivery reporting."""
     html_body = generate_otp_email_html(otp_code, farmer_name)
-    subject = f"{otp_code} - अवध किसान सेवा ईमेल सत्यापन कोड (Verification OTP)"
+    subject = f"{otp_code} - नरेंद्र कृषि ईमेल सत्यापन कोड (Verification OTP)"
 
     smtp_host = settings.smtp_host or "smtp.gmail.com"
     smtp_port = int(settings.smtp_port or 587)
     smtp_user = settings.smtp_username or "upkisansewa@gmail.com"
     smtp_pass = (settings.smtp_password or settings.email_api_key or "nmysoppfjogdukgt").replace(" ", "")
 
-    print(f"\n{'='*60}\n[AWADH KISAN SEVA - EMAIL OTP DISPATCH]\nTo: {to_email}\nName: {farmer_name}\nOTP CODE: {otp_code}\n{'='*60}\n")
+    print(f"\n{'='*60}\n[NARENDRA KRISHI - EMAIL OTP DISPATCH]\nTo: {to_email}\nName: {farmer_name}\nOTP CODE: {otp_code}\n{'='*60}\n")
 
     # If no SMTP password configured, return notice
     if not smtp_pass or not smtp_user:
@@ -177,10 +177,10 @@ def send_email_otp(to_email: str, farmer_name: str, otp_code: str) -> dict[str, 
     try:
         msg = MIMEMultipart("alternative")
         msg["Subject"] = subject
-        msg["From"] = f"Awadh Kisan Seva <{smtp_user}>"
+        msg["From"] = f"Narendra Krishi <{smtp_user}>"
         msg["To"] = to_email
 
-        part_text = MIMEText(f"नमस्ते {farmer_name}, आपका अवध किसान सेवा सत्यापन OTP है: {otp_code}। यह 10 मिनट के लिए मान्य है।", "plain", "utf-8")
+        part_text = MIMEText(f"नमस्ते {farmer_name}, आपका नरेंद्र कृषि सत्यापन OTP है: {otp_code}। यह 10 मिनट के लिए मान्य है।", "plain", "utf-8")
         part_html = MIMEText(html_body, "html", "utf-8")
         msg.attach(part_text)
         msg.attach(part_html)

@@ -773,8 +773,8 @@ export default function RegisterPage() {
           </div>
           <span className="text-[11px] font-bold uppercase tracking-wider text-[#15803d] bg-[#dcfce7] px-3 py-1 rounded-full border border-[#86efac]">
             {lang === "hi"
-              ? "अवध किसान सेवा • आधिकारिक डिजिटल पंजीकरण"
-              : "Awadh Kisan Seva • Official Digital Registration"}
+              ? "नरेंद्र कृषि • आधिकारिक डिजिटल पंजीकरण"
+              : "Narendra Krishi • Official Digital Registration"}
           </span>
           <h1 className="text-2xl sm:text-3xl font-black text-[#14532d] mt-2">
             {lang === "hi" ? "किसान नया पंजीकरण" : "New Farmer Registration"}
@@ -819,8 +819,8 @@ export default function RegisterPage() {
             </h2>
             <p className="text-sm text-[#4b5563] max-w-md mx-auto">
               {lang === "hi"
-                ? `स्वागत है ${fullName}! आपका अवध किसान सेवा खाता सक्रिय हो चुका है। किसान डैशबोर्ड लोड हो रहा है...`
-                : `Welcome ${fullName}! Your Awadh Kisan Seva account is now active. Loading dashboard...`}
+                ? `स्वागत है ${fullName}! आपका नरेंद्र कृषि खाता सक्रिय हो चुका है। किसान डैशबोर्ड लोड हो रहा है...`
+                : `Welcome ${fullName}! Your Narendra Krishi account is now active. Loading dashboard...`}
             </p>
             <div className="pt-4">
               <Button onClick={() => router.push("/dashboard")} variant="primary" size="lg">

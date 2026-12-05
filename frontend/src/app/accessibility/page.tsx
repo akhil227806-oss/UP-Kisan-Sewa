@@ -29,8 +29,8 @@ export default function AccessibilityPage() {
       <div className="bg-white border border-[#e5e7eb] rounded-2xl p-6 sm:p-8 shadow-xs space-y-6 text-sm sm:text-base text-[#374151] leading-relaxed">
         <p>
           {lang === "hi"
-            ? "यू पी किसान सेवा सभी किसानों, विशेष रूप से ग्रामीण, बुजुर्ग अथवा दृष्टि संबंधी दिव्यांगता वाले उपयोगकर्ताओं के लिए पूर्ण सुलभ एवं सरल अनुभव सुनिश्चित करने हेतु प्रतिबद्ध है।"
-            : "Awadh Kisan Seva is committed to ensuring a barrier-free, accessible, and user-friendly digital experience for all farmers, including elderly and visually impaired users."}
+            ? "नरेंद्र कृषि सभी किसानों, विशेष रूप से ग्रामीण, बुजुर्ग अथवा दृष्टि संबंधी दिव्यांगता वाले उपयोगकर्ताओं के लिए पूर्ण सुलभ एवं सरल अनुभव सुनिश्चित करने हेतु प्रतिबद्ध है।"
+            : "Narendra Krishi is committed to ensuring a barrier-free, accessible, and user-friendly digital experience for all farmers, including elderly and visually impaired users."}
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

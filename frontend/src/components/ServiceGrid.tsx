@@ -2,24 +2,20 @@
 
 import Link from "next/link";
 import {
-  CloudSun,
   Clapperboard,
   GraduationCap,
   Landmark,
   MapPinned,
   MessageCircleQuestion,
   Sprout,
-  Store,
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 
 const ITEMS = [
   { href: "/crops", key: "crops", Icon: Sprout },
-  { href: "/mandi", key: "mandi", Icon: Store },
-  { href: "/weather", key: "weather", Icon: CloudSun },
   { href: "/schemes", key: "schemes", Icon: Landmark },
-  { href: "/trainings", key: "trainings", Icon: GraduationCap },
-  { href: "/farmer/ask", key: "ask", Icon: MessageCircleQuestion },
+  { href: "/under-development", key: "trainings", Icon: GraduationCap },
+  { href: "/ask-expert", key: "ask", Icon: MessageCircleQuestion },
   { href: "/kvk", key: "kvk", Icon: MapPinned },
   { href: "/videos", key: "videos", Icon: Clapperboard },
 ] as const;

@@ -232,32 +232,6 @@ async def list_kvk(district: str | None = None) -> list[dict]:
     return await db.kvk_directory.find(filt, {"_id": 0}).to_list(100)
 
 
-@router.get("/mandi/prices")
-async def mandi_prices(
-    district: str | None = None,
-    commodity: str | None = None,
-    limit: int = Query(50, ge=1, le=200),
-) -> dict:
-    db = get_db()
-    filt: dict[str, Any] = {"state": "Uttar Pradesh"}
-    if district:
-        filt["district"] = {"$regex": district, "$options": "i"}
-    if commodity:
-        filt["commodity"] = {"$regex": commodity, "$options": "i"}
-    items = (
-        await db.mandi_prices.find(filt, {"_id": 0})
-        .sort("arrival_date", -1)
-        .limit(limit)
-        .to_list(limit)
-    )
-    return {
-        "items": items,
-        "source_name": DATA_SOURCES["agmarknet"]["name"],
-        "source_url": "https://www.data.gov.in/",
-        "fetched_note": "Prices show arrival_date; empty if sync not run yet.",
-    }
-
-
 @router.get("/weather/{district}")
 async def weather_link(district: str) -> dict:
     return {
@@ -294,18 +268,11 @@ async def home_payload() -> dict:
         .limit(5)
         .to_list(5)
     )
-    mandi = (
-        await db.mandi_prices.find({"state": "Uttar Pradesh"}, {"_id": 0})
-        .sort("arrival_date", -1)
-        .limit(6)
-        .to_list(6)
-    )
     return {
         "announcements": announcements,
         "schemes": schemes,
         "advisories": advisories,
         "trainings": trainings,
-        "mandi_highlights": mandi,
         "official_portals": [
             {"name_hi": "कृषि दर्शन (उ.प्र.)", "url": "https://agridarshan.up.gov.in/"},
             {"name_hi": "कृषि विभाग उ.प्र.", "url": "https://agriculture.up.gov.in/"},
@@ -314,3 +281,25 @@ async def home_payload() -> dict:
             {"name_hi": "पीएम-किसान", "url": "https://pmkisan.gov.in/"},
         ],
     }
+
+
+@router.get("/visitors")
+async def get_visitors() -> dict[str, int]:
+    """Return total portal visitor count."""
+    db = get_db()
+    doc = await db.site_stats.find_one({"_id": "visitors"})
+    count = int(doc.get("count", 0)) if doc else 0
+    return {"total_visitors": count}
+
+
+@router.post("/visitors/hit")
+async def hit_visitor() -> dict[str, int]:
+    """Increment and return total portal visitor count."""
+    db = get_db()
+    doc = await db.site_stats.find_one({"_id": "visitors"})
+    if not doc:
+        await db.site_stats.insert_one({"_id": "visitors", "count": 1})
+        return {"total_visitors": 1}
+    new_count = int(doc.get("count", 0)) + 1
+    await db.site_stats.update_one({"_id": "visitors"}, {"$set": {"count": new_count}})
+    return {"total_visitors": new_count}

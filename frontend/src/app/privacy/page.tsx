@@ -27,7 +27,7 @@ export default function PrivacyPage() {
         </h3>
         <p>
           {lang === "hi"
-            ? "यू पी किसान सेवा पोर्टल पर किसानों द्वारा पंजीकरण के दौरान प्रदान की गई जानकारी (नाम, मोबाइल नंबर, जनपद, गाँव) का उपयोग केवल कृषि मार्गदर्शन, परामर्श एवं मौसम/योजना अलर्ट प्रेषित करने हेतु किया जाता है।"
+            ? "नरेंद्र कृषि पोर्टल पर किसानों द्वारा पंजीकरण के दौरान प्रदान की गई जानकारी (नाम, मोबाइल नंबर, जनपद, गाँव) का उपयोग केवल कृषि मार्गदर्शन, परामर्श एवं मौसम/योजना अलर्ट प्रेषित करने हेतु किया जाता है।"
             : "Information provided by farmers during registration (name, mobile, district, village) is strictly utilized for agricultural advisory, scheme benefits, and verified weather alerts."}
         </p>
 

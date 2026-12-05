@@ -27,8 +27,8 @@ export default function TermsPage() {
         </h3>
         <p>
           {lang === "hi"
-            ? "यू पी किसान सेवा पोर्टल का उपयोग केवल वैध कृषि मार्गदर्शन, ज्ञान संवर्धन एवं परामर्श हेतु ही किया जा सकता है।"
-            : "The Awadh Kisan Seva portal may be used exclusively for lawful agricultural guidance, farmer knowledge dissemination, and advisory services."}
+            ? "नरेंद्र कृषि पोर्टल का उपयोग केवल वैध कृषि मार्गदर्शन, ज्ञान संवर्धन एवं परामर्श हेतु ही किया जा सकता है।"
+            : "The Narendra Krishi portal may be used exclusively for lawful agricultural guidance, farmer knowledge dissemination, and advisory services."}
         </p>
 
         <h3 className="font-bold text-[#14532d] text-lg">

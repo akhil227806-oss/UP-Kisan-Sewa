@@ -20,6 +20,7 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SourceBadge } from "@/components/ui/SourceBadge";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { CropFieldGallery } from "@/components/crops/CropFieldGallery";
 import { useI18n } from "@/lib/i18n";
 
 interface CropDetail {
@@ -527,6 +528,28 @@ export default function CropDetailPage({
           </div>
         </div>
       </div>
+
+      {/* Crop-Specific Field Gallery (if available in public/crops/{wheat,rice,maize,sugarcane,jute}) */}
+      {(() => {
+        const s = crop.slug.toLowerCase();
+        const folder =
+          s.includes("gehu") || s.includes("wheat")
+            ? "wheat"
+            : s.includes("dhan") || s.includes("rice") || s.includes("paddy")
+            ? "rice"
+            : s.includes("makka") || s.includes("maize")
+            ? "maize"
+            : s.includes("ganna") || s.includes("sugarcane")
+            ? "sugarcane"
+            : s.includes("jute")
+            ? "jute"
+            : null;
+        return folder ? (
+          <div className="mt-8">
+            <CropFieldGallery fixedCrop={folder} initialLimit={8} />
+          </div>
+        ) : null;
+      })()}
     </div>
   );
 }

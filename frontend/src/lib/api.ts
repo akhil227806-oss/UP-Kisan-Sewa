@@ -46,13 +46,6 @@ export type HomePayload = {
     venue?: string;
     district?: string;
   }>;
-  mandi_highlights: Array<{
-    market?: string;
-    commodity?: string;
-    modal_price?: number;
-    arrival_date?: string;
-    district?: string;
-  }>;
   official_portals: Array<{ name_hi: string; url: string }>;
 };
 

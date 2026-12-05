@@ -199,7 +199,6 @@ export default function AdminDashboardPage() {
       schemes: 5,
       videos: 40,
       questions: 4,
-      mandi_prices: 12,
     },
     engine: "Hybrid MongoDB Atlas Cloud + Local Mirror",
     server_time: new Date().toISOString(),
@@ -407,7 +406,7 @@ export default function AdminDashboardPage() {
           </div>
 
           <h1 className="text-2xl sm:text-3xl font-black">
-            {lang === "hi" ? "अवध किसान सेवा — प्रशासनिक नियंत्रण केंद्र" : "Awadh Kisan Seva — Command Center"}
+            {lang === "hi" ? "नरेंद्र कृषि — प्रशासनिक नियंत्रण केंद्र" : "Narendra Krishi — Command Center"}
           </h1>
           <p className="text-xs sm:text-sm text-[#bbf7d0] mt-1">
             {lang === "hi"

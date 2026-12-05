@@ -15,6 +15,7 @@ import {
   AlertCircle,
   X,
   Sparkles,
+  Trash2,
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
@@ -242,6 +243,20 @@ export default function AdminSchemesPage() {
     }
   };
 
+  const handleDeleteScheme = async (slug: string) => {
+    setSchemes((prev) => prev.filter((s) => s.slug !== slug));
+    try {
+      await fetch(`/api/v1/admin/schemes/${encodeURIComponent(slug)}`, {
+        method: "DELETE",
+        headers: effectiveToken ? { Authorization: `Bearer ${effectiveToken}` } : {},
+      });
+      setActionMsg({
+        text: lang === "hi" ? "योजना सफलतापूर्वक हटाई गई।" : "Scheme removed successfully.",
+        type: "success",
+      });
+    } catch {}
+  };
+
   const filteredSchemes = useMemo(() => {
     return schemes.filter((s) => {
       const matchesSearch =
@@ -449,12 +464,22 @@ export default function AdminSchemesPage() {
                         </a>
                       </td>
                       <td className="p-3.5 text-right">
-                        <Link
-                          href={`/schemes/${s.slug}`}
-                          className="inline-block text-xs font-bold text-[#15803d] hover:underline bg-[#f0fdf4] border border-[#bbf7d0] px-2.5 py-1 rounded"
-                        >
-                          {lang === "hi" ? "विवरण देखें →" : "View Details →"}
-                        </Link>
+                        <div className="inline-flex items-center gap-1.5">
+                          <Link
+                            href={`/schemes/${s.slug}`}
+                            className="inline-block text-xs font-bold text-[#15803d] hover:underline bg-[#f0fdf4] border border-[#bbf7d0] px-2.5 py-1 rounded"
+                          >
+                            {lang === "hi" ? "विवरण देखें →" : "View Details →"}
+                          </Link>
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteScheme(s.slug)}
+                            title={lang === "hi" ? "हटाएं" : "Delete"}
+                            className="p-1.5 rounded text-rose-600 hover:bg-rose-50 border border-rose-200 cursor-pointer"
+                          >
+                            <Trash2 className="size-3.5" />
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   );

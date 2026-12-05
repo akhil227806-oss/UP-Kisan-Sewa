@@ -5,6 +5,7 @@ Connects directly to Online MongoDB Atlas with automatic fallback and local back
 import asyncio
 import json
 import re
+import time
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -237,10 +238,19 @@ _local_db = LocalDatabase()
 # Initialize Online MongoDB Atlas Engine
 _atlas_client: AsyncIOMotorClient | None = None
 _atlas_db: AsyncIOMotorDatabase | None = None
+_atlas_disabled_until: float = 0.0
+_ATLAS_COOLDOWN_SEC: float = 60.0
+
+
+def _mark_atlas_unhealthy() -> None:
+    global _atlas_disabled_until
+    _atlas_disabled_until = time.monotonic() + _ATLAS_COOLDOWN_SEC
 
 
 def _get_atlas_db() -> AsyncIOMotorDatabase | None:
     global _atlas_client, _atlas_db
+    if time.monotonic() < _atlas_disabled_until:
+        return None
     if _atlas_db is not None:
         return _atlas_db
 
@@ -251,13 +261,14 @@ def _get_atlas_db() -> AsyncIOMotorDatabase | None:
     try:
         _atlas_client = AsyncIOMotorClient(
             uri,
-            serverSelectionTimeoutMS=5000,
-            connectTimeoutMS=5000,
+            serverSelectionTimeoutMS=2000,
+            connectTimeoutMS=2000,
             tlsCAFile=certifi.where(),
         )
         _atlas_db = _atlas_client[settings.mongodb_db]
         return _atlas_db
     except Exception as e:
+        _mark_atlas_unhealthy()
         print(f"[warn] MongoDB Atlas connection init failed: {e}")
         return None
 
@@ -282,6 +293,7 @@ class ResilientCollection:
                 if res is not None:
                     return res
             except Exception as e:
+                _mark_atlas_unhealthy()
                 print(f"[warn] Atlas find_one fallback for {self._name}: {e}")
         return await self._local.find_one(*args, **kwargs)
 
@@ -291,6 +303,7 @@ class ResilientCollection:
             try:
                 return atlas.find(*args, **kwargs)
             except Exception as e:
+                _mark_atlas_unhealthy()
                 print(f"[warn] Atlas find fallback for {self._name}: {e}")
         return self._local.find(*args, **kwargs)
 
@@ -305,6 +318,7 @@ class ResilientCollection:
                 atlas_res = await atlas.insert_one(clean_doc, *args, **kwargs)
                 return atlas_res
             except Exception as e:
+                _mark_atlas_unhealthy()
                 print(f"[warn] Atlas insert_one fallback for {self._name}: {e}")
         return local_res
 
@@ -316,6 +330,7 @@ class ResilientCollection:
                 atlas_res = await atlas.update_one(query, update, *args, **kwargs)
                 return atlas_res
             except Exception as e:
+                _mark_atlas_unhealthy()
                 print(f"[warn] Atlas update_one fallback for {self._name}: {e}")
         return local_res
 
@@ -326,6 +341,7 @@ class ResilientCollection:
             try:
                 return await atlas.delete_one(query, *args, **kwargs)
             except Exception as e:
+                _mark_atlas_unhealthy()
                 print(f"[warn] Atlas delete_one fallback for {self._name}: {e}")
         return local_res
 
@@ -336,6 +352,7 @@ class ResilientCollection:
             try:
                 return await atlas.delete_many(query, *args, **kwargs)
             except Exception as e:
+                _mark_atlas_unhealthy()
                 print(f"[warn] Atlas delete_many fallback for {self._name}: {e}")
         return local_res
 
@@ -345,6 +362,7 @@ class ResilientCollection:
             try:
                 return await atlas.count_documents(*args, **kwargs)
             except Exception as e:
+                _mark_atlas_unhealthy()
                 print(f"[warn] Atlas count_documents fallback for {self._name}: {e}")
         return await self._local.count_documents(*args, **kwargs)
 

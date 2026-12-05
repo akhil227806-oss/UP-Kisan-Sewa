@@ -72,8 +72,8 @@ export default function LoginPage() {
           </h1>
           <p className="text-xs text-[#6b7280] mt-1">
             {lang === "hi"
-              ? "अवध किसान सेवा पोर्टल पर अपने खाते में प्रवेश करें"
-              : "Sign in to your Awadh Kisan Seva portal account"}
+              ? "नरेंद्र कृषि पोर्टल पर अपने खाते में प्रवेश करें"
+              : "Sign in to your Narendra Krishi portal account"}
           </p>
         </div>
 

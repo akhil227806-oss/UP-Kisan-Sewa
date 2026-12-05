@@ -8,6 +8,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { SourceBadge } from "@/components/ui/SourceBadge";
 import { Badge } from "@/components/ui/Badge";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/Card";
+import { CropFieldGallery } from "@/components/crops/CropFieldGallery";
 import { useI18n } from "@/lib/i18n";
 
 const CROP_IMAGES: Record<string, string> = {
@@ -19,6 +20,7 @@ const CROP_IMAGES: Record<string, string> = {
   "aloo-sample": "/crops/potato.jpg",
   "chana-sample": "/crops/gram.jpg",
   "makka-sample": "/crops/maize.jpg",
+  "jute-sample": "/crops/jute/jute001a.jpeg",
 };
 
 export default function CropsPage() {
@@ -190,6 +192,25 @@ export default function CropsPage() {
       source: "NDUAT Extension Bulletin",
       updatedAt: "2026-03-12",
     },
+    {
+      slug: "jute-sample",
+      name_hi: "जूट (पटसन)",
+      name_en: "Jute",
+      botanical: "Corchorus olitorius",
+      category_hi: "व्यावसायिक",
+      category_en: "Commercial",
+      category_id: "commercial",
+      season_hi: "खरीफ",
+      season_en: "Kharif",
+      season_id: "kharif",
+      duration: "120-135 दिन",
+      sowing: "अप्रैल से मई",
+      zones: ["तराई क्षेत्र", "पूर्वी मैदानी क्षेत्र"],
+      summary_hi: "तराई व पूर्वी उ.प्र. की प्रमुख रेशा एवं व्यावसायिक फसल। गर्म व नम जलवायु तथा कछारी दोमट मिट्टी उपयुक्त।",
+      summary_en: "Important commercial fibre crop for Tarai and Eastern UP regions requiring warm humid climate.",
+      source: "ICAR-CRIJAF / NDUAT",
+      updatedAt: "2026-03-15",
+    },
   ];
 
   const allCrops = liveCrops.length > 0 ? liveCrops : sampleCrops;
@@ -351,6 +372,11 @@ export default function CropsPage() {
           </p>
         </div>
       )}
+
+      {/* Newly Added 201 Crop Field Image Gallery */}
+      <div className="mt-10">
+        <CropFieldGallery initialLimit={12} />
+      </div>
     </div>
   );
 }

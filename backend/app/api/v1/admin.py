@@ -368,7 +368,6 @@ async def get_system_health(admin: dict[str, Any] = Depends(require_admin_user))
     schemes_count = await db.schemes.count_documents({})
     videos_count = await db.videos.count_documents({})
     questions_count = await db.expert_questions.count_documents({})
-    mandi_count = await db.mandi_prices.count_documents({})
 
     return {
         "status": "healthy",
@@ -381,7 +380,6 @@ async def get_system_health(admin: dict[str, Any] = Depends(require_admin_user))
             "schemes": schemes_count,
             "videos": videos_count,
             "questions": questions_count,
-            "mandi_prices": mandi_count,
         },
         "engine": "Hybrid MongoDB Atlas Cloud + Local Resilient Mirror",
         "server_time": datetime.now(timezone.utc).isoformat(),
@@ -419,7 +417,16 @@ async def create_admin_crop(payload: CropCreateIn, admin: dict[str, Any] = Depen
         "created_at": datetime.now(timezone.utc).isoformat(),
     }
     await db.crops.insert_one(doc)
+    doc.pop("_id", None)
     return {"status": "success", "message": f"फसल '{payload.name_en}' सफलतापूर्वक जोड़ी गई।", "crop": doc}
+
+
+@router.delete("/crops/{slug}")
+async def delete_admin_crop(slug: str, admin: dict[str, Any] = Depends(require_admin_user)) -> dict[str, Any]:
+    """Remove a crop from the catalog."""
+    db = get_db()
+    await db.crops.delete_one({"slug": slug})
+    return {"status": "success", "message": f"फसल '{slug}' हटाई गई।"}
 
 
 class SchemeCreateIn(BaseModel):
@@ -451,7 +458,43 @@ async def create_admin_scheme(payload: SchemeCreateIn, admin: dict[str, Any] = D
         "created_at": datetime.now(timezone.utc).isoformat(),
     }
     await db.schemes.insert_one(doc)
+    doc.pop("_id", None)
     return {"status": "success", "message": f"योजना '{payload.name_en}' सफलतापूर्वक जोड़ी गई।", "scheme": doc}
+
+
+@router.delete("/schemes/{slug}")
+async def delete_admin_scheme(slug: str, admin: dict[str, Any] = Depends(require_admin_user)) -> dict[str, Any]:
+    """Remove a scheme from the catalog."""
+    db = get_db()
+    await db.schemes.delete_one({"slug": slug})
+    return {"status": "success", "message": f"योजना '{slug}' हटाई गई।"}
+
+
+class AnnouncementCreateIn(BaseModel):
+    title_hi: str
+    body_hi: str = ""
+    pinned: bool = True
+
+
+@router.post("/announcements")
+async def create_admin_announcement(
+    payload: AnnouncementCreateIn,
+    admin: dict[str, Any] = Depends(require_admin_user),
+) -> dict[str, Any]:
+    """Publish a portal-wide announcement or advisory broadcast."""
+    db = get_db()
+    doc = {
+        "id": f"ann-{int(datetime.now().timestamp())}",
+        "title_hi": payload.title_hi.strip(),
+        "body_hi": payload.body_hi.strip() or payload.title_hi.strip(),
+        "pinned": payload.pinned,
+        "status": "published",
+        "show_from": datetime.now(timezone.utc).isoformat(),
+        "source_name": "Narendra Krishi Admin Console",
+    }
+    await db.announcements.insert_one(doc)
+    doc.pop("_id", None)
+    return {"status": "success", "message": "घोषणा सफलतापूर्वक प्रकाशित की गई।", "announcement": doc}
 
 
 

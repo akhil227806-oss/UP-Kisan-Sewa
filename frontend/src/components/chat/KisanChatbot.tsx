@@ -42,17 +42,15 @@ export function KisanChatbot() {
     ? [
         "गेहूं में पीला रतुआ कैसे रोकें?",
         "PM-Kisan 19वीं किस्त कब आएगी?",
-        "आज का मंडी भाव क्या है?",
         "धान में खरपतवार नियंत्रण की विधि",
-        "खेत की मिट्टी जांच कैसे कराएं?",
+        "संतुलित उर्वरक (NPK) कैसे डालें?",
         "सोलर पम्प पर कितनी सब्सिडी मिलती है?",
       ]
     : [
         "How to control Yellow Rust in wheat?",
         "When will PM-Kisan next installment come?",
-        "What are today's mandi prices?",
         "Weed management in direct seeded rice",
-        "How to test farm soil?",
+        "How to apply balanced NPK fertilizers?",
         "How much subsidy is on solar pumps?",
       ];
 
@@ -76,10 +74,10 @@ export function KisanChatbot() {
       sender: "bot",
       text:
         lang === "hi"
-          ? "राम-राम किसान भाई! 🙏 मैं अवध किसान सहायक (AI Kisan Sahayak) हूँ। आप मुझसे फसल रोग, मंडी भाव, सरकारी योजनाओं, बीज किस्मों या मौसम सलाह के बारे में कुछ भी पूछ सकते हैं।"
-          : "Hello Farmer Friend! 🙏 I am your Awadh Kisan AI Assistant. You can ask me anything about crop diseases, mandi prices, welfare schemes, certified seeds, or agro-weather advisories.",
+          ? "राम-राम किसान भाई! 🙏 मैं आपका **किसान मित्र (Kisan Mitra)** हूँ। आप मुझसे फसल रोग, सरकारी योजनाओं, बीज किस्मों, मृदा स्वास्थ्य या मौसम सलाह के बारे में कुछ भी पूछ सकते हैं (अगर लिखने में कोई गलती भी हो जाए तो भी मैं समझ जाऊँगा)।"
+          : "Hello Farmer Friend! 🙏 I am your **Kisan Mitra**. You can ask me anything about crop diseases, welfare schemes, certified seeds, soil health, or agro-weather advisories.",
       actions: [
-        { label: lang === "hi" ? "मंडी भाव देखें" : "Mandi Prices", href: "/mandi" },
+        { label: lang === "hi" ? "फसल जानकारी" : "Crop Info", href: "/crops" },
         { label: lang === "hi" ? "सरकारी योजनाएं" : "Govt Schemes", href: "/schemes" },
         { label: lang === "hi" ? "फसल रोग पहचान" : "Crop Diseases", href: "/diseases" },
       ],
@@ -230,8 +228,8 @@ export function KisanChatbot() {
         <button
           onClick={() => setIsOpen(true)}
           className="fixed bottom-6 right-6 z-40 bg-[#15803d] hover:bg-[#14532d] text-white p-3.5 sm:p-4 rounded-full shadow-2xl transition-all duration-300 hover:scale-105 flex items-center gap-2 group cursor-pointer border-2 border-white/80 ring-4 ring-emerald-500/20"
-          title={lang === "hi" ? "किसान सहायक से बात करें" : "Chat with Kisan AI Assistant"}
-          aria-label="Open Kisan AI Chatbot"
+          title={lang === "hi" ? "किसान मित्र से बात करें" : "Chat with Kisan Mitra"}
+          aria-label="Open Kisan Mitra Chatbot"
         >
           <div className="relative">
             <Bot className="size-6 sm:size-7" />
@@ -239,7 +237,7 @@ export function KisanChatbot() {
             <span className="absolute -top-1 -right-1 size-3 bg-emerald-400 border-2 border-white rounded-full" />
           </div>
           <span className="hidden sm:inline font-bold text-xs pr-1 tracking-wide">
-            {lang === "hi" ? "किसान सहायक AI" : "Kisan AI Sahayak"}
+            {lang === "hi" ? "किसान मित्र" : "Kisan Mitra"}
           </span>
         </button>
       )}
@@ -256,7 +254,7 @@ export function KisanChatbot() {
               <div>
                 <div className="flex items-center gap-1.5">
                   <h3 className="font-bold text-sm leading-none">
-                    {lang === "hi" ? "अवध किसान सहायक" : "Awadh Kisan AI"}
+                    {lang === "hi" ? "किसान मित्र" : "Kisan Mitra"}
                   </h3>
                   <span className="size-2 rounded-full bg-emerald-400" />
                 </div>
@@ -400,7 +398,7 @@ export function KisanChatbot() {
               onChange={(e) => setInputMessage(e.target.value)}
               placeholder={
                 lang === "hi"
-                  ? "फसल, कीट या मंडी से जुड़ा प्रश्न लिखें..."
+                  ? "फसल, कीट या योजना से जुड़ा प्रश्न लिखें..."
                   : "Type your agricultural question here..."
               }
               className="flex-1 px-3 py-2 text-xs sm:text-sm border border-gray-300 rounded-xl outline-none focus:border-[#15803d] focus:ring-1 focus:ring-[#15803d]"

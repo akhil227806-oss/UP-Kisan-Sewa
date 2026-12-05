@@ -18,7 +18,7 @@ export default function AboutPage() {
 
       <div className="my-6">
         <SectionHeader
-          title={lang === "hi" ? "अवध किसान सेवा — परिचय एवं उद्देश्य" : "About Awadh Kisan Seva"}
+          title={lang === "hi" ? "नरेंद्र कृषि — परिचय एवं उद्देश्य" : "About Narendra Krishi"}
           subtitle={
             lang === "hi"
               ? "किसान की प्रगति, प्रदेश की समृद्धि"
@@ -36,11 +36,11 @@ export default function AboutPage() {
           <p>
             {lang === "hi" ? (
               <>
-                <strong>अवध किसान सेवा</strong> अवध क्षेत्र एवं सम्पूर्ण उत्तर प्रदेश के अन्नदाताओं को समय पर सटीक, वैज्ञानिक और व्यवहारिक कृषि मार्गदर्शन उपलब्ध कराने हेतु विकसित एक आधुनिक डिजिटल कृषि सहायता मंच है। हमारा प्राथमिक लक्ष्य प्रयोगशाला के शोध और विश्वविद्यालय के वैज्ञानिक ज्ञान को सीधे किसान के खेत (Lab to Land) तक पहुँचाना है।
+                <strong>नरेंद्र कृषि</strong> अवध क्षेत्र एवं सम्पूर्ण उत्तर प्रदेश के अन्नदाताओं को समय पर सटीक, वैज्ञानिक और व्यवहारिक कृषि मार्गदर्शन उपलब्ध कराने हेतु विकसित एक आधुनिक डिजिटल कृषि सहायता मंच है। हमारा प्राथमिक लक्ष्य प्रयोगशाला के शोध और विश्वविद्यालय के वैज्ञानिक ज्ञान को सीधे किसान के खेत (Lab to Land) तक पहुँचाना है।
               </>
             ) : (
               <>
-                <strong>Awadh Kisan Seva</strong> is a modern digital agricultural advisory platform developed to provide accurate, timely, scientific, and actionable farming guidance to farmers across the Awadh region and the entire state of Uttar Pradesh. Our core mission is bridging the gap between laboratory research and farmers&apos; fields (Lab to Land).
+                <strong>Narendra Krishi</strong> is a modern digital agricultural advisory platform developed to provide accurate, timely, scientific, and actionable farming guidance to farmers across the Awadh region and the entire state of Uttar Pradesh. Our core mission is bridging the gap between laboratory research and farmers&apos; fields (Lab to Land).
               </>
             )}
           </p>
@@ -180,7 +180,7 @@ export default function AboutPage() {
                   {lang === "hi" ? "बी.टेक कृषि अभियांत्रिकी, MCAET" : "B.Tech Agricultural Engineering, MCAET"}
                 </p>
                 <p className="text-[11px] text-[#6b7280]">
-                  {lang === "hi" ? "अवध किसान सेवा डिजिटल आर्किटेक्चर" : "Awadh Kisan Seva Digital Architecture"}
+                  {lang === "hi" ? "नरेंद्र कृषि डिजिटल आर्किटेक्चर" : "Narendra Krishi Digital Architecture"}
                 </p>
               </div>
             </div>
@@ -203,15 +203,15 @@ export default function AboutPage() {
             <li className="flex items-start gap-2 p-3 bg-[#f8faf5] rounded-lg border border-[#e5e7eb]">
               <CheckCircle2 className="size-4 text-[#15803d] shrink-0 mt-0.5" />
               <span>
-                <strong>{lang === "hi" ? "दैनिक मंडी भाव: " : "Daily Mandi Rates: "}</strong>
-                {lang === "hi" ? "एगमार्कनेट से एकीकृत आधिकारिक थोक बाजार भाव।" : "Real-time wholesale market prices integrated from Agmarknet."}
+                <strong>{lang === "hi" ? "कृषि ज्ञान एवं अनुसंधान केंद्र: " : "Knowledge & Research Hub: "}</strong>
+                {lang === "hi" ? "कृषि अभियांत्रिकी विभागों का डेटा व 45+ वैज्ञानिक शोध पत्र।" : "Agricultural engineering department resources and 45+ peer-reviewed papers."}
               </span>
             </li>
             <li className="flex items-start gap-2 p-3 bg-[#f8faf5] rounded-lg border border-[#e5e7eb]">
               <CheckCircle2 className="size-4 text-[#15803d] shrink-0 mt-0.5" />
               <span>
-                <strong>{lang === "hi" ? "मौसम एवं कृषि चेतावनी: " : "Weather & Agro Alerts: "}</strong>
-                {lang === "hi" ? "आईएमडी वेधशाला आधारित 5-दिवसीय जिला पूर्वानुमान।" : "5-day district-level weather forecast from IMD agro-observatories."}
+                <strong>{lang === "hi" ? "कृषि यंत्र एवं अनुदान: " : "Farm Machinery & Subsidies: "}</strong>
+                {lang === "hi" ? "सुपर सीडर, रोटावेटर व यंत्रों पर 50% तक सरकारी अनुदान।" : "Modern farm machinery guides and up to 50% subsidy details."}
               </span>
             </li>
             <li className="flex items-start gap-2 p-3 bg-[#f8faf5] rounded-lg border border-[#e5e7eb]">

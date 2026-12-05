@@ -91,7 +91,7 @@ export default function AdminLoginPage() {
             {lang === "hi" ? "सुरक्षित प्रशासनिक पोर्टल" : "Authorized Administrators Only"}
           </span>
           <h1 className="text-2xl font-black text-[#14532d] mt-2">
-            {lang === "hi" ? "अवध किसान सेवा एडमिन लॉगिन" : "Awadh Kisan Seva Admin Login"}
+            {lang === "hi" ? "नरेंद्र कृषि एडमिन लॉगिन" : "Narendra Krishi Admin Login"}
           </h1>
           <p className="text-xs text-[#6b7280] mt-1">
             {lang === "hi" ? "केवल अधिकृत सुपर एडमिन एवं पोर्टल प्रबंधकों के लिए" : "Restricted portal for super admins and officers"}

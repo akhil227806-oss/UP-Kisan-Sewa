@@ -20,7 +20,7 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(
-    title="Awadh Kisan Seva API",
+    title="Narendra Krishi API",
     version="0.2.0",
     docs_url="/docs",
     redoc_url="/redoc",

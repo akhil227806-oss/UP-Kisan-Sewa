@@ -6,6 +6,7 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Badge } from "@/components/ui/Badge";
 import { SourceBadge } from "@/components/ui/SourceBadge";
+import { EngineeringDepartments } from "@/components/knowledge/EngineeringDepartments";
 import { useI18n } from "@/lib/i18n";
 
 export default function KnowledgePage() {
@@ -182,6 +183,9 @@ export default function KnowledgePage() {
           </div>
         ))}
       </div>
+
+      {/* Agricultural Engineering Departments (Data, Video Training & Research Papers) */}
+      <EngineeringDepartments />
 
       <SourceBadge
         sourceName={

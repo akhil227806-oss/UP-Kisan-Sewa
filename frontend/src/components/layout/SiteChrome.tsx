@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -42,6 +42,24 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
   const [expandedMobile, setExpandedMobile] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchCategory, setSearchCategory] = useState("all");
+  const [visitorCount, setVisitorCount] = useState<number>(0);
+
+  useEffect(() => {
+    fetch("/api/v1/visitors/hit", { method: "POST" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && typeof data.total_visitors === "number") {
+          setVisitorCount(data.total_visitors);
+          localStorage.setItem("nk_visitor_count", String(data.total_visitors));
+        }
+      })
+      .catch(() => {
+        const cached = Number(localStorage.getItem("nk_visitor_count") || "0");
+        const next = cached + 1;
+        setVisitorCount(next);
+        localStorage.setItem("nk_visitor_count", String(next));
+      });
+  }, []);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,8 +67,6 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
     const query = encodeURIComponent(searchQuery.trim());
     if (searchCategory === "crops") {
       window.location.href = `/crops?q=${query}`;
-    } else if (searchCategory === "mandi") {
-      window.location.href = `/mandi?commodity=${query}`;
     } else if (searchCategory === "schemes") {
       window.location.href = `/schemes?q=${query}`;
     } else if (searchCategory === "diseases") {
@@ -99,20 +115,17 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
         { label: t("nav.pestManagement"), href: "/pests", desc: lang === "hi" ? "समन्वित कीट प्रबंधन (IPM)" : "Integrated pest management" },
         { label: t("nav.diseaseIdentification"), href: "/diseases", desc: lang === "hi" ? "लक्षणों के आधार पर रोग पहचान" : "Symptom-based disease identification" },
         { label: t("nav.preventionControl"), href: "/diseases", desc: lang === "hi" ? "रोकथाम एवं जैविक-रासायनिक नियंत्रण" : "Prevention and control measures" },
-        { label: t("nav.plantProtection"), href: "/weather", desc: lang === "hi" ? "आईएमडी मौसम चेतावनी व पौध सुरक्षा" : "IMD agro-weather advisories" },
       ],
     },
     {
       id: "agri-resources",
       label: t("nav.agriResources"),
       items: [
-        { label: t("nav.soilHealth"), href: "/soil-health", desc: lang === "hi" ? "मृदा नमूना जांच विधि व प्रयोगशाला" : "Soil testing labs & Soil Health Cards" },
         { label: t("nav.seedsFertilizers"), href: "/seeds-fertilizers", desc: lang === "hi" ? "प्रमाणित बीज व संतुलित उर्वरक (NPK)" : "Certified seeds & balanced fertilizers" },
         { label: t("nav.irrigationManagement"), href: "/knowledge", desc: lang === "hi" ? "ड्रिप व स्प्रिंकलर सूक्ष्म सिंचाई" : "Micro-irrigation & water management" },
         { label: t("nav.farmMachinery"), href: "/machinery", desc: lang === "hi" ? "ट्रैक्टर, रोटावेटर व टोकन सब्सिडी" : "Farm machinery & token subsidies" },
         { label: t("nav.organicFarming"), href: "/knowledge", desc: lang === "hi" ? "प्राकृतिक खेती व जीवामृत विधि" : "Organic & natural farming practices" },
         { label: t("nav.horticultureAllied"), href: "/knowledge", desc: lang === "hi" ? "उद्यानिकी, डेयरी व मत्स्य पालन" : "Horticulture, dairy & fisheries" },
-        { label: t("nav.mandiPrices"), href: "/mandi", desc: lang === "hi" ? "एगमार्कनेट दैनिक थोक मंडी भाव" : "Agmarknet daily wholesale mandi rates" },
       ],
     },
     {
@@ -141,7 +154,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       id: "about-us",
       label: t("nav.aboutUs"),
       items: [
-        { label: t("nav.aboutPlatform"), href: "/about", desc: lang === "hi" ? "अवध किसान सेवा मंच का परिचय व ध्येय" : "Platform mission & objectives" },
+        { label: t("nav.aboutPlatform"), href: "/about", desc: lang === "hi" ? "नरेंद्र कृषि मंच का परिचय व ध्येय" : "Platform mission & objectives" },
         { label: t("nav.missionVision"), href: "/about", desc: lang === "hi" ? "किसान की प्रगति, प्रदेश की समृद्धि" : "Mission & vision statement" },
         { label: t("nav.contactUs"), href: "/contact", desc: lang === "hi" ? "परियोजना सलाहकार व डेवलपर संपर्क" : "Academic mentor & developer contacts" },
         { label: t("nav.disclaimer"), href: "/disclaimer", desc: lang === "hi" ? "सत्यापित स्रोत एवं नियम शर्तें" : "Data source policy & disclaimer" },
@@ -166,8 +179,8 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
             <span className="inline-block size-2 rounded-full bg-[#86efac] animate-pulse" />
             <span className="font-medium text-white/95">
               {lang === "hi"
-                ? "अवध किसान सेवा • डिजिटल किसान सहायता मंच"
-                : "Awadh Kisan Seva • Digital Farmer Support Platform"}
+                ? "नरेंद्र कृषि • डिजिटल किसान सहायता मंच"
+                : "Narendra Krishi • Digital Farmer Support Platform"}
             </span>
           </div>
 
@@ -264,8 +277,8 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
                 className="relative rounded-full overflow-hidden border-2 border-[#15803d] shadow-xs group-hover:scale-105 transition-transform bg-white flex items-center justify-center p-0.5 shrink-0 size-11 sm:size-14"
               >
                 <img
-                  src="/logo/awadh-kisan-seva.png"
-                  alt="अवध किसान सेवा लोगो"
+                  src="/logo/narendra-krishi-logo.png"
+                  alt="नरेंद्र कृषि लोगो"
                   className="w-full h-full object-contain"
                 />
               </div>
@@ -299,7 +312,6 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
               >
                 <option value="all">{lang === "hi" ? "सभी" : "All"}</option>
                 <option value="crops">{lang === "hi" ? "फसलें" : "Crops"}</option>
-                <option value="mandi">{lang === "hi" ? "मंडी" : "Mandi"}</option>
                 <option value="schemes">{lang === "hi" ? "योजनाएँ" : "Schemes"}</option>
                 <option value="diseases">{lang === "hi" ? "रोग/कीट" : "Diseases"}</option>
               </select>
@@ -553,8 +565,8 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
             <div className="flex items-center justify-between border-b pb-3 mb-3">
               <div className="flex items-center gap-2">
                 <img
-                  src="/logo/awadh-kisan-seva.png"
-                  alt="अवध किसान सेवा"
+                  src="/logo/narendra-krishi-logo.png"
+                  alt="नरेंद्र कृषि"
                   className="size-8 object-contain"
                 />
                 <span className="font-extrabold text-[#14532d]">{t("meta.siteName")}</span>
@@ -715,7 +727,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
             pathname === "/" ? "text-[#15803d]" : "text-[#6b7280]"
           )}
         >
-          <img src="/logo/awadh-kisan-seva.png" alt="" className="size-5 object-contain" />
+          <img src="/logo/narendra-krishi-logo.png" alt="" className="size-5 object-contain" />
           <span className="mt-0.5">{t("nav.home")}</span>
         </Link>
         <Link
@@ -729,24 +741,14 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
           <span className="mt-0.5">{t("nav.crops")}</span>
         </Link>
         <Link
-          href="/mandi"
+          href="/schemes"
           className={clsx(
             "flex flex-col items-center text-[10px] font-semibold min-w-[56px] py-1",
-            pathname === "/mandi" ? "text-[#15803d]" : "text-[#6b7280]"
+            pathname === "/schemes" ? "text-[#15803d]" : "text-[#6b7280]"
           )}
         >
-          <TrendingUp className="size-5" />
-          <span className="mt-0.5">{t("nav.mandi")}</span>
-        </Link>
-        <Link
-          href="/weather"
-          className={clsx(
-            "flex flex-col items-center text-[10px] font-semibold min-w-[56px] py-1",
-            pathname === "/weather" ? "text-[#15803d]" : "text-[#6b7280]"
-          )}
-        >
-          <CloudSun className="size-5" />
-          <span className="mt-0.5">{t("nav.weather")}</span>
+          <FileText className="size-5" />
+          <span className="mt-0.5">{t("nav.schemes")}</span>
         </Link>
         <Link
           href="/ask-expert"
@@ -761,23 +763,45 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       </div>
 
       {/* Institutional Global Footer */}
-      <footer className="bg-[#14532d] text-white pt-12 pb-8 border-t-4 border-[#eab308]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          {/* Top Brand Partnership Strip: Both Logos Side-by-Side */}
-          <div className="bg-white/10 border border-white/15 rounded-2xl p-4 sm:p-5 mb-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6 backdrop-blur-xs">
+      <footer className="bg-[#14532d] text-white pb-16 lg:pb-4 border-t-4 border-[#eab308]">
+        {/* Top Footer Quick Policy & Info Links Bar */}
+        <div className="border-b border-white/15 bg-[#0f3f22]/60">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-xs text-white/85">
+            <Link href="/about" className="hover:text-[#fde047] transition-colors">
+              {t("nav.about")}
+            </Link>
+            <Link href="/contact" className="hover:text-[#fde047] transition-colors">
+              {t("nav.contact")}
+            </Link>
+            <Link href="/privacy" className="hover:text-[#fde047] transition-colors">
+              {t("footer.privacy")}
+            </Link>
+            <Link href="/terms" className="hover:text-[#fde047] transition-colors">
+              {t("footer.terms")}
+            </Link>
+            <Link href="/disclaimer" className="hover:text-[#fde047] transition-colors">
+              {t("footer.disclaimerLink")}
+            </Link>
+            <Link href="/accessibility" className="hover:text-[#fde047] transition-colors">
+              {t("footer.accessibility")}
+            </Link>
+            <Link href="/sources" className="hover:text-[#fde047] transition-colors">
+              {t("footer.sources")}
+            </Link>
+            <Link href="/faq" className="hover:text-[#fde047] transition-colors">
+              {t("footer.faq")}
+            </Link>
+          </div>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-6">
+          {/* Top Brand Strip: Single Official Logo */}
+          <div className="bg-white/10 border border-white/15 rounded-2xl p-4 sm:p-5 mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6 backdrop-blur-xs">
             <div className="flex items-center gap-3 sm:gap-4">
               <div className="size-14 sm:size-20 rounded-full bg-white p-1 shadow-md shrink-0 flex items-center justify-center">
                 <img
-                  src="/logo/awadh-kisan-seva.png"
-                  alt="अवध किसान सेवा"
-                  className="w-full h-full object-contain"
-                />
-              </div>
-              <div className="h-10 sm:h-12 w-px bg-white/20" />
-              <div className="size-14 sm:size-20 rounded-xl bg-white p-1.5 shadow-md shrink-0 flex items-center justify-center">
-                <img
-                  src="/logo/anduat.png"
-                  alt="NDUAT Ayodhya"
+                  src="/logo/narendra-krishi-logo.png"
+                  alt="नरेंद्र कृषि"
                   className="w-full h-full object-contain"
                 />
               </div>
@@ -786,7 +810,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
                   {lang === "hi" ? "आधिकारिक कृषि संदर्शिका एवं सहायता मंच" : "Official Agricultural Guide & Support Platform"}
                 </span>
                 <h3 className="text-base sm:text-xl font-black text-white truncate">
-                  {lang === "hi" ? "अवध किसान सेवा" : "Awadh Kisan Seva"}
+                  {lang === "hi" ? "नरेंद्र कृषि" : "Narendra Krishi"}
                 </h3>
                 <p className="text-[11px] sm:text-xs text-[#86efac]">
                   {lang === "hi" ? "आचार्य नरेंद्र देव कृषि एवं प्रौद्योगिकी विश्वविद्यालय (NDUAT), अयोध्या सहयोग" : "In Academic Collaboration with NDUAT, Ayodhya"}
@@ -857,16 +881,6 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/mandi" className="hover:text-[#fef08a] transition-colors">
-                    {t("nav.mandi")}
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/weather" className="hover:text-[#fef08a] transition-colors">
-                    {t("nav.weather")}
-                  </Link>
-                </li>
-                <li>
                   <Link href="/schemes" className="hover:text-[#fef08a] transition-colors">
                     {t("nav.schemes")}
                   </Link>
@@ -874,11 +888,6 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
                 <li>
                   <Link href="/crop-calendar" className="hover:text-[#fef08a] transition-colors">
                     {t("nav.cropCalendar")}
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/soil-health" className="hover:text-[#fef08a] transition-colors">
-                    {t("nav.soilHealth")}
                   </Link>
                 </li>
               </ul>
@@ -1044,17 +1053,6 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
                     <ExternalLink className="size-3" />
                   </a>
                 </li>
-                <li>
-                  <a
-                    href="https://agmarknet.gov.in/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-[#fef08a] transition-colors flex items-center justify-between"
-                  >
-                    <span>{lang === "hi" ? "एगमार्कनेट (Agmarknet)" : "Agmarknet Portal"}</span>
-                    <ExternalLink className="size-3" />
-                  </a>
-                </li>
                 <li className="pt-2 border-t border-white/15">
                   <Link
                     href="/admin/login"
@@ -1074,46 +1072,28 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
                 <p className="text-lg font-extrabold text-white mt-0.5">1800-180-1551</p>
                 <p className="text-[11px] text-white/70">{t("footer.helplineHours")}</p>
               </div>
+
+              {/* Total Visitors Badge right below Kisan Call Centre */}
+              <div className="mt-3">
+                <div className="w-full inline-flex items-center justify-center gap-2 bg-[#fde047] text-[#14532d] font-black text-xs sm:text-sm px-4 py-2 rounded-md shadow-sm border border-[#facc15] tracking-wide">
+                  <span>{lang === "hi" ? "कुल आगंतुक:" : "Total Visitors:"}</span>
+                  <span className="font-mono">{visitorCount}</span>
+                </div>
+              </div>
             </div>
           </div>
 
           {/* Legal Disclaimer Box */}
-          <div className="py-4 my-4 bg-white/5 rounded-lg px-4 text-xs text-white/75 leading-relaxed border border-white/10">
+          <div className="py-3 my-3 bg-white/5 rounded-lg px-4 text-xs text-white/75 leading-relaxed border border-white/10">
             <p className="font-semibold text-[#fef08a] mb-1">
               {lang === "hi" ? "अस्वीकरण:" : "Disclaimer:"}
             </p>
             <p>{t("footer.disclaimer")}</p>
           </div>
 
-          {/* Bottom Bar with Links & Verification info */}
-          <div className="pt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-white/70">
+          {/* Bottom Copyright Bar */}
+          <div className="pt-3 flex items-center justify-center text-center text-xs text-white/70">
             <p>© {new Date().getFullYear()} {t("meta.siteName")}. {t("footer.copyright")}</p>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <Link href="/about" className="hover:text-white transition-colors">
-                {t("nav.about")}
-              </Link>
-              <Link href="/contact" className="hover:text-white transition-colors">
-                {t("nav.contact")}
-              </Link>
-              <Link href="/privacy" className="hover:text-white transition-colors">
-                {t("footer.privacy")}
-              </Link>
-              <Link href="/terms" className="hover:text-white transition-colors">
-                {t("footer.terms")}
-              </Link>
-              <Link href="/disclaimer" className="hover:text-white transition-colors">
-                {t("footer.disclaimerLink")}
-              </Link>
-              <Link href="/accessibility" className="hover:text-white transition-colors">
-                {t("footer.accessibility")}
-              </Link>
-              <Link href="/sources" className="hover:text-white transition-colors">
-                {t("footer.sources")}
-              </Link>
-              <Link href="/faq" className="hover:text-white transition-colors">
-                {t("footer.faq")}
-              </Link>
-            </div>
           </div>
         </div>
       </footer>

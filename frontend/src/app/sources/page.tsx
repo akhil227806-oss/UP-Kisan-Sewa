@@ -18,12 +18,6 @@ export default function SourcesPage() {
       refresh: "साप्ताहिक / पाक्षिक समीक्षा",
     },
     {
-      sourceName: "एगमार्कनेट (Agmarknet) / data.gov.in",
-      url: "https://agmarknet.gov.in/",
-      purpose: "उत्तर प्रदेश की थोक मंडियों के दैनिक आगमन एवं न्यूनतम/अधिकतम/मॉडल भाव",
-      refresh: "दैनिक (प्रतिदिन शाम को अद्यतन)",
-    },
-    {
       sourceName: "भारत मौसम विज्ञान विभाग (IMD Mausam)",
       url: "https://mausam.imd.gov.in/",
       purpose: "जनपद-वार तापमान, वर्षा, हवा की गति एवं कृषि मौसम बुलेटिन (GKMS)",
@@ -73,8 +67,8 @@ export default function SourcesPage() {
           </h3>
           <p>
             {lang === "hi"
-              ? "यू पी किसान सेवा का अटल नियम है कि कोई भी फर्जी, मनगढ़ंत या असत्यापित कीटनाशक डोज, मंडी भाव अथवा सरकारी योजना की जानकारी प्रकाशित नहीं की जाएगी। प्रत्येक सार्वजनिक पृष्ठ पर स्रोत संस्थान का नाम, आधिकारिक लिंक एवं अंतिम अद्यतन तिथि प्रदर्शित की जाती है।"
-              : "Awadh Kisan Seva enforces strict data governance: no unverified, false, or speculative agrochemical doses, market rates, or government scheme guidelines are ever published. All pages cite verified institutional sources, links, and update timestamps."}
+              ? "नरेंद्र कृषि का अटल नियम है कि कोई भी फर्जी, मनगढ़ंत या असत्यापित कीटनाशक डोज अथवा सरकारी योजना की जानकारी प्रकाशित नहीं की जाएगी। प्रत्येक सार्वजनिक पृष्ठ पर स्रोत संस्थान का नाम, आधिकारिक लिंक एवं अंतिम अद्यतन तिथि प्रदर्शित की जाती है।"
+              : "Narendra Krishi enforces strict data governance: no unverified, false, or speculative agrochemical doses or government scheme guidelines are ever published. All pages cite verified institutional sources, links, and update timestamps."}
           </p>
         </div>
 

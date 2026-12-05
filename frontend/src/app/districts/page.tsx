@@ -45,8 +45,8 @@ export default function DistrictsPage() {
           title={lang === "hi" ? "उत्तर प्रदेश 75 जनपद कृषि डायरेक्टरी" : "UP 75 Districts Agriculture Directory"}
           subtitle={
             lang === "hi"
-              ? "सभी 18 मंडलों के 75 जनपदों का जलवायु क्षेत्र, प्रमुख फसलें, संबंधित कृषि विज्ञान केंद्र (KVK) एवं स्थानीय थोक मंडी भाव"
-              : "Comprehensive agricultural profiles for all 75 UP districts across 18 divisions with agro-climatic zones, major crops, KVK and mandis"
+              ? "सभी 18 मंडलों के 75 जनपदों का जलवायु क्षेत्र, प्रमुख फसलें एवं संबंधित कृषि विज्ञान केंद्र (KVK)"
+              : "Comprehensive agricultural profiles for all 75 UP districts across 18 divisions with agro-climatic zones, major crops, and KVK centers"
           }
         />
       </div>
@@ -144,18 +144,12 @@ export default function DistrictsPage() {
                       {lang === "hi" ? d.majorCrops_hi : d.majorCrops_en}
                     </span>
                   </div>
-                  <div className="grid grid-cols-2 gap-2 text-[11px] pt-1">
+                  <div className="text-[11px] pt-1">
                     <div className="bg-[#f8faf5] p-2 rounded-lg border border-[#e5e7eb]">
                       <strong className="text-[#14532d] block text-[10px]">
                         {lang === "hi" ? "संबद्ध KVK:" : "Associated KVK:"}
                       </strong>
                       <span className="text-[#4b5563] truncate block">{d.kvk}</span>
-                    </div>
-                    <div className="bg-[#f8faf5] p-2 rounded-lg border border-[#e5e7eb]">
-                      <strong className="text-[#14532d] block text-[10px]">
-                        {lang === "hi" ? "मुख्य मंडी:" : "Principal Mandi:"}
-                      </strong>
-                      <span className="text-[#4b5563] truncate block">{d.mandi}</span>
                     </div>
                   </div>
                 </div>
@@ -163,18 +157,18 @@ export default function DistrictsPage() {
 
               <div className="p-3 bg-[#f8faf5] border-t border-[#e5e7eb] flex items-center justify-between text-xs">
                 <Link
-                  href={`/mandi?district=${encodeURIComponent(lang === "hi" ? d.name_hi : d.name_en)}`}
+                  href="/crops"
                   className="font-bold text-[#15803d] hover:underline flex items-center gap-1"
                 >
                   <TrendingUp className="size-3.5" />
-                  <span>{lang === "hi" ? "मंडी भाव" : "Mandi Bhav"}</span>
+                  <span>{lang === "hi" ? "फसल सलाह" : "Crop Advisory"}</span>
                 </Link>
                 <Link
-                  href={`/weather?district=${encodeURIComponent(lang === "hi" ? d.name_hi : d.name_en)}`}
+                  href="/kvk"
                   className="font-bold text-[#0284c7] hover:underline flex items-center gap-1"
                 >
                   <CloudSun className="size-3.5" />
-                  <span>{lang === "hi" ? "मौसम" : "Weather"}</span>
+                  <span>{lang === "hi" ? "केवीके केंद्र" : "KVK Center"}</span>
                 </Link>
               </div>
             </Card>

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Sprout, ExternalLink, ShieldCheck, PlusCircle, Search, Filter, CheckCircle2 } from "lucide-react";
+import { Sprout, ExternalLink, ShieldCheck, PlusCircle, Search, Filter, CheckCircle2, Trash2 } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
@@ -187,6 +187,17 @@ export default function AdminCropsPage() {
     }
   };
 
+  const handleDeleteCrop = async (slug: string) => {
+    setCrops((prev) => prev.filter((c) => c.slug !== slug));
+    try {
+      await fetch(`/api/v1/admin/crops/${encodeURIComponent(slug)}`, {
+        method: "DELETE",
+        headers: effectiveToken ? { Authorization: `Bearer ${effectiveToken}` } : {},
+      });
+      setToastMsg(lang === "hi" ? "फसल सफलतापूर्वक हटाई गई।" : "Crop removed successfully.");
+    } catch {}
+  };
+
   const filteredCrops = crops.filter((c) => {
     const q = search.toLowerCase().trim();
     const matchSearch =
@@ -332,13 +343,23 @@ export default function AdminCropsPage() {
                     <td className="p-3.5 font-bold text-[#15803d]">{c.msp || "—"}</td>
                     <td className="p-3.5 text-xs text-[#6b7280]">{c.source}</td>
                     <td className="p-3.5 text-right">
-                      <Link
-                        href={`/crops/${c.slug}`}
-                        className="inline-flex items-center gap-1 text-xs font-bold text-[#15803d] hover:bg-[#dcfce7] bg-[#f0fdf4] border border-[#bbf7d0] px-3 py-1.5 rounded-lg transition-colors"
-                      >
-                        <span>{lang === "hi" ? "पैकेज देखें" : "View Package"}</span>
-                        <ExternalLink className="size-3" />
-                      </Link>
+                      <div className="inline-flex items-center gap-1.5">
+                        <Link
+                          href={`/crops/${c.slug}`}
+                          className="inline-flex items-center gap-1 text-xs font-bold text-[#15803d] hover:bg-[#dcfce7] bg-[#f0fdf4] border border-[#bbf7d0] px-3 py-1.5 rounded-lg transition-colors"
+                        >
+                          <span>{lang === "hi" ? "पैकेज देखें" : "View Package"}</span>
+                          <ExternalLink className="size-3" />
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteCrop(c.slug)}
+                          title={lang === "hi" ? "हटाएं" : "Delete"}
+                          className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 border border-rose-200 cursor-pointer"
+                        >
+                          <Trash2 className="size-3.5" />
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 );

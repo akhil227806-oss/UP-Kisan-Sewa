@@ -48,8 +48,8 @@ export function AdminNavBar() {
     },
     {
       href: "/admin/videos",
-      label_hi: "प्रशिक्षण वीडियो (40)",
-      label_en: "Videos (40)",
+      label_hi: "प्रशिक्षण वीडियो प्रबंधन",
+      label_en: "Videos Manager",
       icon: <Video className="size-4" />,
       exact: false,
     },

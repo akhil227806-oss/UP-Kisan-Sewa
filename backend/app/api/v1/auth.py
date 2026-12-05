@@ -1,5 +1,6 @@
 """Authentication, Registration & Email OTP Router for Farmers and Administrators."""
 
+import asyncio
 import hashlib
 import secrets
 from datetime import datetime, timedelta
@@ -165,7 +166,7 @@ async def send_email_otp_endpoint(payload: SendOtpIn) -> dict[str, Any]:
         "expires_at": now + timedelta(minutes=5),
     })
 
-    delivery = send_email_otp(clean_email, payload.full_name or "किसान मित्र", otp_code)
+    asyncio.create_task(asyncio.to_thread(send_email_otp, clean_email, payload.full_name or "किसान मित्र", otp_code))
     return {
         "status": "otp_sent",
         "message": f"सत्यापन कोड (OTP) {clean_email} पर भेज दिया गया है। कृपया अपना ईमेल चेक करें। (OTP sent to your email.)",
@@ -426,7 +427,7 @@ async def resend_otp(payload: ResendOtpIn) -> dict[str, Any]:
         "expires_at": now + timedelta(minutes=10)
     })
 
-    delivery = send_email_otp(clean_email, user.get("full_name", "किसान मित्र"), otp_code)
+    asyncio.create_task(asyncio.to_thread(send_email_otp, clean_email, user.get("full_name", "किसान मित्र"), otp_code))
     return {
         "status": "resent",
         "message": "नया OTP कोड आपके ईमेल पर प्रेषित कर दिया गया है।",
@@ -598,7 +599,7 @@ async def forgot_password(payload: ForgotPasswordIn) -> dict[str, Any]:
         "expires_at": now + timedelta(minutes=10),
     })
 
-    delivery = send_email_otp(clean_email, user.get("full_name", "किसान मित्र"), otp_code)
+    asyncio.create_task(asyncio.to_thread(send_email_otp, clean_email, user.get("full_name", "किसान मित्र"), otp_code))
     return {
         "status": "otp_sent",
         "message": f"पासवर्ड रीसेट कोड (OTP) {clean_email} पर प्रेषित कर दिया गया है।",
