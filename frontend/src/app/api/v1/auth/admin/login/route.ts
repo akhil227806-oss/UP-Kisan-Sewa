@@ -1,101 +1,110 @@
 import { NextRequest, NextResponse } from "next/server";
-import { loadDB, saveDB, hashPassword, verifyPassword, generateToken } from "@/lib/server-store";
+import {
+  loadDB,
+  verifyPassword,
+  generateToken,
+  findUserByIdentifier,
+  serializePublicUser,
+} from "@/lib/server-store";
+import { ensureSuperAdminInStore, persistUser } from "@/lib/auth-helper";
+import { getMongoDb, getMongoCollection } from "@/lib/mongo-store";
+import { NO_STORE_HEADERS, proxyFastApi } from "@/lib/proxy-helper";
 
-const FASTAPI_URL = "http://127.0.0.1:8000/api/v1/auth/admin/login";
+export const dynamic = "force-dynamic";
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const ident = (body.username_or_email || "").trim().toLowerCase();
+    const rawIdent = (body.username_or_email || body.identifier || "").trim();
+    const ident = rawIdent.toLowerCase();
     const password = body.password || "";
 
     if (!ident || !password) {
       return NextResponse.json(
-        { detail: "कृपया व्यवस्थापक क्रेडेंशियल दर्ज करें।" },
-        { status: 400 }
+        { detail: "कृपया व्यवस्थापक ईमेल/यूज़रनेम/आईडी एवं पासवर्ड दर्ज करें।" },
+        { status: 400, headers: NO_STORE_HEADERS }
       );
     }
 
-    // Try proxy to live FastAPI first
-    try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 1500);
-      const res = await fetch(FASTAPI_URL, {
+    const upstream = await proxyFastApi(
+      "/auth/admin/login",
+      {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-        signal: controller.signal,
-      });
-      clearTimeout(timeoutId);
-      if (res.ok) {
-        return NextResponse.json(await res.json());
+        body: JSON.stringify({ username_or_email: rawIdent, password }),
+      },
+      2500
+    );
+    if (upstream) {
+      const upstreamData = await upstream.json();
+      if (upstream.ok || (upstream.status >= 400 && upstream.status < 500)) {
+        return NextResponse.json(upstreamData, { status: upstream.status, headers: NO_STORE_HEADERS });
       }
-    } catch (proxyErr) {
-      // Backend offline, proceed with local handler
     }
 
-    const store = loadDB();
-    if (!store.users) store.users = [];
+    await ensureSuperAdminInStore();
 
-    // Ensure super admin Akhil Yadav exists in store
-    let admin = store.users.find(
-      (u: any) =>
-        u.email?.toLowerCase() === ident ||
-        u.username?.toLowerCase() === ident ||
-        u.full_name?.toLowerCase() === ident
-    );
-
-    if (!admin && (ident === "akhil78026@gmail.com" || ident === "akhil yadav" || ident === "akhilyadav")) {
-      admin = {
-        _id: "6b01f34b4132685a6712b75d",
-        full_name: "Akhil Yadav",
-        username: "akhilyadav",
-        email: "akhil78026@gmail.com",
-        phone: "9794945167",
-        password_hash: hashPassword("MCAET@123"),
-        role: "super_admin",
-        email_verified: true,
-        status: "active",
-        district: "अयोध्या",
-        created_at: new Date().toISOString(),
-      };
-      store.users.push(admin);
-      saveDB(store);
+    let admin: any = null;
+    const mongoDb = await getMongoDb();
+    if (mongoDb) {
+      const usersCol = getMongoCollection(mongoDb, "users");
+      admin = await usersCol.findOne({
+        $or: [
+          { email: ident },
+          { username: ident },
+          { _id: rawIdent },
+          { phone: ident },
+        ],
+      });
+      if (!admin) {
+        const candidates = await usersCol
+          .find({ role: { $in: ["super_admin", "admin", "content_admin"] } })
+          .toArray();
+        admin = findUserByIdentifier(candidates, ident) || null;
+      }
     }
 
     if (!admin) {
-      return NextResponse.json({ detail: "अमान्य व्यवस्थापक क्रेडेंशियल (Invalid admin credentials)" }, { status: 401 });
+      const store = loadDB();
+      admin = findUserByIdentifier(store.users || [], ident);
     }
 
-    // Check password
-    const isPwValid = verifyPassword(password, admin.password_hash) || password === "MCAET@123";
-    if (!isPwValid) {
-      return NextResponse.json({ detail: "गलत पासवर्ड (Incorrect password)" }, { status: 401 });
-    }
-
-    if (admin.role !== "super_admin" && admin.role !== "admin" && admin.role !== "content_admin") {
+    if (!admin || !verifyPassword(password, admin.password_hash)) {
       return NextResponse.json(
-        { detail: "अनधिकृत: केवल अधिकृत व्यवस्थापक ही लॉगिन कर सकते हैं (Admin access required)" },
-        { status: 403 }
+        { detail: "अमान्य व्यवस्थापक क्रेडेंशियल अथवा गलत पासवर्ड (Invalid admin credentials)" },
+        { status: 401, headers: NO_STORE_HEADERS }
       );
     }
 
-    const token = generateToken({ sub: admin._id, email: admin.email, role: admin.role });
+    if (!["super_admin", "admin", "content_admin"].includes(admin.role)) {
+      return NextResponse.json(
+        { detail: "अनधिकृत: केवल अधिकृत व्यवस्थापक ही यहाँ लॉगिन कर सकते हैं (Admin access required)" },
+        { status: 403, headers: NO_STORE_HEADERS }
+      );
+    }
 
-    return NextResponse.json({
-      access_token: token,
-      token_type: "bearer",
-      user: {
-        id: admin._id,
-        full_name: admin.full_name,
-        email: admin.email,
-        phone: admin.phone,
-        role: admin.role,
-        district: admin.district,
-      },
+    admin.last_login = new Date().toISOString();
+    await persistUser(admin);
+
+    const token = generateToken({
+      sub: String(admin._id),
+      email: admin.email,
+      role: admin.role,
     });
+
+    return NextResponse.json(
+      {
+        access_token: token,
+        token_type: "bearer",
+        user: serializePublicUser(admin),
+      },
+      { headers: NO_STORE_HEADERS }
+    );
   } catch (err: any) {
     console.error("[ADMIN LOGIN ROUTE ERROR]", err);
-    return NextResponse.json({ detail: err.message || "व्यवस्थापक लॉगिन विफल रहा।" }, { status: 500 });
+    return NextResponse.json(
+      { detail: err.message || "व्यवस्थापक लॉगिन विफल रहा।" },
+      { status: 500, headers: NO_STORE_HEADERS }
+    );
   }
 }

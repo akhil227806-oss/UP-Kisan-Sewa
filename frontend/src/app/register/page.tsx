@@ -762,21 +762,25 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-8">
+    <div className="max-w-3xl mx-auto px-3 sm:px-4 py-6 sm:py-8">
       <Breadcrumbs items={[{ label: lang === "hi" ? "किसान नया पंजीकरण" : "Farmer Registration" }]} />
 
-      <div className="bg-white border border-[#e5e7eb] rounded-2xl p-6 sm:p-10 shadow-xs my-6">
+      <div className="bg-white border border-[#e5e7eb] rounded-2xl p-4 sm:p-8 md:p-10 shadow-xs my-5 sm:my-6">
         {/* Registration Header */}
         <div className="text-center mb-8 pb-6 border-b border-[#f3f4f6]">
-          <div className="size-16 bg-[#dcfce7] text-[#14532d] rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-xs">
-            <ShieldCheck className="size-9 text-[#15803d]" />
+          <div className="size-16 sm:size-20 bg-white border-2 border-[#15803d] rounded-full flex items-center justify-center mx-auto mb-3 shadow-sm p-1 overflow-hidden">
+            <img
+              src="/logo/narendra-krishi-logo.png"
+              alt="NDUAT Ayodhya Official Crest"
+              className="w-full h-full object-contain"
+            />
           </div>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#15803d] bg-[#dcfce7] px-3 py-1 rounded-full border border-[#86efac]">
+          <span className="inline-block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#15803d] bg-[#dcfce7] px-3 py-1 rounded-full border border-[#86efac]">
             {lang === "hi"
-              ? "नरेंद्र कृषि • आधिकारिक डिजिटल पंजीकरण"
-              : "Narendra Krishi • Official Digital Registration"}
+              ? "NDUAT अयोध्या • आधिकारिक डिजिटल किसान पंजीकरण"
+              : "NDUAT Ayodhya • Official Digital Farmer Registration"}
           </span>
-          <h1 className="text-2xl sm:text-3xl font-black text-[#14532d] mt-2">
+          <h1 className="text-xl sm:text-3xl font-black text-[#14532d] mt-2">
             {lang === "hi" ? "किसान नया पंजीकरण" : "New Farmer Registration"}
           </h1>
           <p className="text-xs sm:text-sm text-[#6b7280] mt-1 max-w-lg mx-auto">

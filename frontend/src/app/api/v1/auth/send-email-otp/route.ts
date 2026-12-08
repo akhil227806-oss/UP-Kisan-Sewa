@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
-import { loadDB, saveDB, hashOtp, sendOtpEmail } from "@/lib/server-store";
+import { loadDB, hashOtp, sendOtpEmail } from "@/lib/server-store";
+import { persistCollectionUpsert } from "@/lib/auth-helper";
+import { NO_STORE_HEADERS, proxyFastApi } from "@/lib/proxy-helper";
 
-const FASTAPI_URL = "http://127.0.0.1:8000/api/v1/auth/send-email-otp";
+export const dynamic = "force-dynamic";
 
 export async function POST(req: NextRequest) {
   try {
@@ -10,49 +12,43 @@ export async function POST(req: NextRequest) {
     const cleanEmail = (body.email || "").trim().toLowerCase();
     const fullName = (body.full_name || "").trim() || "किसान मित्र";
 
-    if (!cleanEmail || !cleanEmail.includes("@") || !cleanEmail.includes(".")) {
-      return NextResponse.json({ detail: "कृपया एक मान्य ईमेल पता दर्ज करें।" }, { status: 400 });
+    if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      return NextResponse.json(
+        { detail: "कृपया एक मान्य ईमेल पता दर्ज करें (Please enter a valid email address)." },
+        { status: 400, headers: NO_STORE_HEADERS }
+      );
     }
 
-    // Attempt proxy to live FastAPI backend first
-    try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 10000);
-      const res = await fetch(FASTAPI_URL, {
+    const upstream = await proxyFastApi(
+      "/auth/send-email-otp",
+      {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: cleanEmail, full_name: fullName }),
-        signal: controller.signal,
-      });
-      clearTimeout(timeoutId);
-      if (res.ok) {
-        const data = await res.json();
-        return NextResponse.json(data);
+      },
+      8000
+    );
+    if (upstream) {
+      const upstreamData = await upstream.json();
+      if (upstream.ok || (upstream.status >= 400 && upstream.status < 500)) {
+        return NextResponse.json(upstreamData, { status: upstream.status, headers: NO_STORE_HEADERS });
       }
-      if (res.status === 400 || res.status === 429) {
-        const errData = await res.json();
-        return NextResponse.json(errData, { status: res.status });
-      }
-    } catch (proxyErr) {
-      // Backend offline or timeout, proceed with local server-store handler
     }
 
     const store = loadDB();
     if (!store.users) store.users = [];
     if (!store.email_verifications) store.email_verifications = [];
 
-    // Check if already registered & verified
     const existingUser = store.users.find(
       (u: any) => u.email?.toLowerCase() === cleanEmail && u.email_verified === true
     );
     if (existingUser) {
       return NextResponse.json(
-        { detail: "यह ईमेल पहले से पंजीकृत है। कृपया लॉगिन करें। (Email is already registered. Please login)" },
-        { status: 400 }
+        { detail: "यह ईमेल पहले से पंजीकृत है। कृपया लॉगिन करें। (Email already registered)" },
+        { status: 400, headers: NO_STORE_HEADERS }
       );
     }
 
-    // Cooldown check (45 seconds)
     const now = Date.now();
     const recent = store.email_verifications.find(
       (r: any) => r.email?.toLowerCase() === cleanEmail && !r.verified
@@ -63,22 +59,15 @@ export async function POST(req: NextRequest) {
         const remaining = Math.ceil(45 - deltaSec);
         return NextResponse.json(
           { detail: `कृपया ${remaining} सेकंड प्रतीक्षा करें (Please wait ${remaining}s before resending OTP)` },
-          { status: 429 }
+          { status: 429, headers: NO_STORE_HEADERS }
         );
       }
     }
 
-    // Generate 6-digit cryptographically secure OTP
-    const otpInt = crypto.randomInt(100000, 999999);
-    const otpCode = otpInt.toString();
+    const otpCode = crypto.randomInt(100000, 999999).toString();
     const otpHash = hashOtp(otpCode);
 
-    // Filter out old records for this email
-    store.email_verifications = store.email_verifications.filter(
-      (r: any) => r.email?.toLowerCase() !== cleanEmail
-    );
-
-    store.email_verifications.push({
+    await persistCollectionUpsert("email_verifications", "email", cleanEmail, {
       email: cleanEmail,
       otp_hash: otpHash,
       attempts: 0,
@@ -87,20 +76,33 @@ export async function POST(req: NextRequest) {
       expires_at: new Date(now + 5 * 60 * 1000).toISOString(),
     });
 
-    saveDB(store);
-
-    // Dispatch real email via smtplib
     const delivery = await sendOtpEmail(cleanEmail, fullName, otpCode);
+    if (delivery.status !== "sent") {
+      return NextResponse.json(
+        {
+          detail: `ईमेल भेजने में समस्या आई: ${delivery.error || delivery.message}. कृपया सही Gmail/ईमेल जाँचें।`,
+          email_status: delivery.status,
+        },
+        { status: 502, headers: NO_STORE_HEADERS }
+      );
+    }
 
-    return NextResponse.json({
-      status: "otp_sent",
-      message: `सत्यापन कोड (OTP) ${cleanEmail} पर भेज दिया गया है। कृपया अपना ईमेल चेक करें।`,
-      email: cleanEmail,
-      cooldown_seconds: 45,
-      expires_in_minutes: 5,
-    });
+    return NextResponse.json(
+      {
+        status: "otp_sent",
+        message: `सत्यापन कोड (OTP) ${cleanEmail} पर भेज दिया गया है। कृपया अपना ईमेल चेक करें।`,
+        email: cleanEmail,
+        cooldown_seconds: 45,
+        expires_in_minutes: 5,
+        email_status: delivery.status,
+      },
+      { headers: NO_STORE_HEADERS }
+    );
   } catch (err: any) {
-    console.error("[SEND EMAIL OTP ROUTE ERROR]", err);
-    return NextResponse.json({ detail: err.message || "OTP भेजने में त्रुटि आई।" }, { status: 500 });
+    console.error("[SEND OTP ROUTE ERROR]", err);
+    return NextResponse.json(
+      { detail: err.message || "OTP भेजने में त्रुटि आई।" },
+      { status: 500, headers: NO_STORE_HEADERS }
+    );
   }
 }

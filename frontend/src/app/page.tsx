@@ -224,24 +224,31 @@ export default function HomePage() {
               </Link>
             </div>
 
-            {/* Quick Helpline Strip - Transparent pill */}
-            <div className="pt-2 flex flex-wrap items-center gap-3 text-xs sm:text-sm text-[#1f2937]">
+            {/* Quick Helpline Strip - NDUAT ATIC + KCC */}
+            <div className="pt-2 flex flex-wrap items-center gap-2.5 text-xs sm:text-sm text-[#1f2937]">
+              <div className="inline-flex items-center gap-2 bg-white/95 backdrop-blur-xs px-3 py-1.5 rounded-xl border border-[#86efac] shadow-xs">
+                <span className="font-bold text-[#14532d] flex items-center gap-1.5">
+                  <Phone className="size-4 text-[#15803d]" />
+                  {lang === "hi" ? "NDUAT ATIC हेल्पलाइन:" : "NDUAT ATIC Helpline:"}
+                </span>
+                <a
+                  href="tel:18001804229"
+                  className="font-extrabold text-[#15803d] hover:underline"
+                >
+                  {lang === "hi" ? "1800-180-4229 (टोल-फ्री)" : "1800-180-4229 (Toll-Free)"}
+                </a>
+              </div>
               <div className="inline-flex items-center gap-2 bg-white/90 backdrop-blur-xs px-3 py-1.5 rounded-xl border border-white/80 shadow-xs">
                 <span className="font-bold text-[#14532d] flex items-center gap-1.5">
                   <Phone className="size-4 text-[#15803d]" />
-                  {lang === "hi" ? "किसान कॉल सेंटर:" : "Kisan Call Centre:"}
+                  {lang === "hi" ? "किसान कॉल सेंटर:" : "KCC:"}
                 </span>
                 <a
                   href="tel:18001801551"
                   className="font-extrabold text-[#15803d] hover:underline"
                 >
-                  {lang === "hi" ? "1800-180-1551 (टोल-फ्री)" : "1800-180-1551 (Toll-Free)"}
+                  1800-180-1551
                 </a>
-                <span className="text-[11px] text-[#4b5563] font-medium hidden sm:inline">
-                  {lang === "hi"
-                    ? "(प्रातः 6:00 से रात्रि 10:00 बजे तक)"
-                    : "(6:00 AM to 10:00 PM Daily)"}
-                </span>
               </div>
             </div>
           </div>

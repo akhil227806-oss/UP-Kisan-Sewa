@@ -120,8 +120,8 @@ export default function PestsPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
         <div className="relative rounded-2xl overflow-hidden h-40 border border-[#e5e7eb] shadow-xs group">
           <img
-            src="/pests/crop-protection.jpg"
-            alt="IPM Crop Protection"
+            src="/manjusha/ipm-pheromone-trap.jpg"
+            alt="IPM Pheromone Trap in Field"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-4 flex flex-col justify-end text-white">
@@ -245,6 +245,18 @@ export default function PestsPage() {
             </div>
           </Card>
         ))}
+      </div>
+      <div className="mt-8 bg-[#fef2f2] border border-[#fecaca] rounded-2xl p-5 text-xs sm:text-sm text-[#7f1d1d] space-y-2">
+        <h3 className="font-black text-base text-[#991b1b]">
+          {lang === "hi"
+            ? "निषिद्ध एवं प्रतिबंधित कृषि रसायनों की चेतावनी (मंजूषा अध्याय 117)"
+            : "Banned & Restricted Chemicals Advisory (Manjusha Ch. 117, as of 01.06.2023)"}
+        </h3>
+        <p className="leading-relaxed">
+          {lang === "hi"
+            ? "भारत सरकार द्वारा एंडोसल्फान, डाइक्लोरवॉस, मिथाइल पैराथियान, कार्बेरिल, 2,4,5-T, एलाक्लोर, बेनोमाइल, तथा 3 ग्राम एल्युमीनियम फॉस्फाइड ट्यूब पैक पूर्णतः प्रतिबंधित हैं। S.O. 701(E) दिनांक 15.02.2023 द्वारा डाइमेथोएट फलों-सब्जियों पर तथा मोनोक्रोटोफॉस (15% SG को छोड़कर) प्रतिबंधित है। रासायनिक छिड़काव से पहले हमेशा नीमास्त्र, ब्रह्मास्त्र या ट्राइकोडर्मा अपनाएं।"
+            : "Under Govt. of India notifications (including S.O. 3951(E) 2018 & S.O. 701(E) dated 15.02.2023), Endosulfan, Dichlorvos, Methyl Parathion, Carbaryl, Alachlor, Benomyl, 2,4,5-T, DDT (agriculture), and 3g Aluminium Phosphide 10/20-tablet tubes are strictly banned. Dimethoate is deleted from raw fruits/vegetables and Monocrotophos (except 15% SG) is restricted. Always prioritize Neem-based botanicals (Neemastra), Light/Pheromone traps, and bio-agents like Trichogramma & HaNPV first."}
+        </p>
       </div>
     </div>
   );

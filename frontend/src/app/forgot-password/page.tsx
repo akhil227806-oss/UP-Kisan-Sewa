@@ -111,12 +111,21 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="max-w-md mx-auto px-4 py-16">
-      <div className="bg-white border border-[#e5e7eb] rounded-2xl p-6 sm:p-8 shadow-xs">
-        <h1 className="text-xl font-black text-[#14532d] mb-2">
-          {lang === "hi" ? "पासवर्ड पुनर्प्राप्ति (Password Recovery)" : "Password Recovery"}
-        </h1>
-        <p className="text-xs text-[#6b7280] mb-6">
+    <div className="max-w-md mx-auto px-3 sm:px-4 py-8 sm:py-14">
+      <div className="bg-white border border-[#e5e7eb] rounded-2xl p-5 sm:p-8 shadow-xs">
+        <div className="text-center mb-5">
+          <div className="size-16 bg-white border-2 border-[#15803d] rounded-full flex items-center justify-center mx-auto mb-3 shadow-sm p-1 overflow-hidden">
+            <img
+              src="/logo/narendra-krishi-logo.png"
+              alt="NDUAT Ayodhya Official Crest"
+              className="w-full h-full object-contain"
+            />
+          </div>
+          <h1 className="text-xl font-black text-[#14532d] mb-1">
+            {lang === "hi" ? "पासवर्ड पुनर्प्राप्ति (Password Recovery)" : "Password Recovery"}
+          </h1>
+        </div>
+        <p className="text-xs text-[#6b7280] mb-6 text-center">
           {step === 1
             ? lang === "hi"
               ? "अपना पंजीकृत मोबाइल नंबर अथवा ईमेल दर्ज करें। हम आपको 6-अंकीय सत्यापन ओटीपी भेजेंगे।"

@@ -211,17 +211,17 @@ export default function VideosPage() {
           <div className="space-y-2 max-w-xl mx-auto">
             <Badge variant="warning" size="md">
               <Clock className="size-3.5 mr-1" />
-              <span>{lang === "hi" ? "शीघ्र आ रहा है" : "Coming Soon"}</span>
+              <span>{lang === "hi" ? "फ़िल्टर परिणाम खाली" : "No Matching Videos"}</span>
             </Badge>
             <h2 className="text-2xl sm:text-3xl font-black text-[#14532d]">
               {lang === "hi"
-                ? "प्रशिक्षण वीडियो लाइब्रेरी — शीघ्र आ रहा है"
-                : "Agricultural Video Tutorials — Coming Soon"}
+                ? "इस श्रेणी में अभी कोई प्रशिक्षण वीडियो नहीं मिला"
+                : "No Training Videos Match This Filter"}
             </h2>
             <p className="text-xs sm:text-sm text-[#4b5563] leading-relaxed">
               {lang === "hi"
-                ? "किसानों एवं छात्रों के लिए सत्यापित कृषि प्रशिक्षण वीडियो शीघ्र ही यहाँ प्रकाशित किए जाएंगे। एडमिन पैनल से नए वीडियो सीधे जोड़े व प्रबंधित किए जा सकते हैं।"
-                : "Curated agricultural engineering and farming video tutorials are coming soon. Portal administrators can upload and publish videos directly from the Admin Console."}
+                ? "कृपया सभी श्रेणियां चुनें या एडमिन पैनल से नए प्रमाणित कृषि प्रशिक्षण वीडियो जोड़ें।"
+                : "Try selecting All Categories above or upload new verified agricultural engineering tutorials from the Admin Console."}
             </p>
           </div>
 

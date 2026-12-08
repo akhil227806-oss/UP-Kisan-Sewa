@@ -248,6 +248,197 @@ const CROPS_DATABASE: Record<string, CropDetail> = {
     sourceUrl: "https://www.nduat.org/",
     updatedAt: "2026-03-01",
   },
+  "moong-sample": {
+    slug: "moong-sample",
+    name_hi: "मूंग (जायद व खरीफ)",
+    name_en: "Green Gram (Moong)",
+    botanical: "Vigna radiata",
+    category_hi: "दलहन",
+    category_en: "Pulses",
+    season_hi: "जायद",
+    season_en: "Zaid",
+    duration: "60 - 65 Days",
+    suitableClimate: "गर्म जलवायु (25–35°C); गेहूँ कटाई के बाद जायद हेतु सर्वोत्तम।",
+    suitableClimate_en: "Warm season (25–35°C); ideal 60-day catch crop after wheat/mustard harvest.",
+    soilReq: "दोमट व बलुई दोमट भूमि (pH 6.5–7.5) जिसमें जल निकास अच्छा हो।",
+    soilReq_en: "Well-drained loamy to sandy loam soil (pH 6.5–7.5).",
+    sowingPeriod: "जायद: मार्च से अप्रैल प्रथम सप्ताह; खरीफ: जुलाई।",
+    sowingPeriod_en: "Zaid: March – early April; Kharif: July.",
+    seedRate: "जायद: 20–25 किग्रा/हे.; खरीफ: 12–15 किग्रा/हे.",
+    seedRate_en: "Zaid: 20–25 kg/ha; Kharif: 12–15 kg/ha.",
+    recommendedVarieties: [
+      { name: "Narendra Mung 1 (NDM-1)", yield: "10-12 q/ha", feature: "NDUAT variety, yellow mosaic resistant" },
+      { name: "Samrat (PDM-139)", yield: "12-14 q/ha", feature: "Short 60-day Zaid duration, synchronous maturity" },
+      { name: "Virat (IPM 205-7)", yield: "12-15 q/ha", feature: "Extra-early 52–55 days maturity, bold seeds" },
+    ],
+    landPrep: "After wheat harvest, give pre-sowing palewa irrigation and 2 shallow harrowings.",
+    irrigation: [
+      { stage: "Pre-Flowering", days: "25–30 days after sowing" },
+      { stage: "Pod Filling", days: "45 days after sowing (avoid waterlogging)" },
+    ],
+    fertilizers: "NPK: 20:40:20 kg/ha + 20 kg Sulphur/ha + Rhizobium & PSB seed inoculation.",
+    weedMgmt: "Pre-emergence Pendimethalin 30% EC @ 3.3 L/ha or one hand weeding at 20–25 days.",
+    majorDiseases: [
+      { name: "Yellow Mosaic Virus (YMV)", symptom: "Yellow mottled patches spread by whitefly.", prevention: "Sow Samrat/Virat varieties; spray Neemastra or Imidacloprid 17.8 SL." },
+      { name: "Pod Borer", symptom: "Caterpillars boring pods.", prevention: "Install pheromone traps; spray Emamectin Benzoate at ETL." },
+    ],
+    source: "Krishi Gyan Manjusha Part I (Ch. 7 & 36) / NDUAT",
+    sourceUrl: "https://www.nduat.org/",
+    updatedAt: "2026-04-01",
+  },
+  "kalanamak-sample": {
+    slug: "kalanamak-sample",
+    name_hi: "कालानमक धान (ODOP / GI)",
+    name_en: "Kalanamak Aromatic Rice (ODOP / GI)",
+    botanical: "Oryza sativa (Purvanchal Landrace)",
+    category_hi: "अनाज (सुगंधित धान)",
+    category_en: "Aromatic Cereal",
+    season_hi: "खरीफ",
+    season_en: "Kharif",
+    duration: "135 - 145 Days",
+    suitableClimate: "उत्तर-पूर्वी व पूर्वी उ.प्र. (सिद्धार्थनगर, बस्ती, महाराजगंज, अयोध्या बेल्ट) की नम जलवायु।",
+    suitableClimate_en: "Humid Tarai & North-Eastern/Eastern UP plains (Siddharthnagar ODOP & Purvanchal belt).",
+    soilReq: "जल धारण क्षमता वाली दोमट एवं मटियार दोमट भूमि।",
+    soilReq_en: "Moisture-retentive loamy to clay-loam paddy soils.",
+    sowingPeriod: "नर्सरी: जून; रोपाई: जुलाई प्रथम पखवाड़ा।",
+    sowingPeriod_en: "Nursery: June; Transplanting: early July.",
+    seedRate: "30 किग्रा/हे. (प्रमाणित बीज PRDF / बीज विकास निगम से)।",
+    seedRate_en: "30 kg/ha using certified PRDF / UP Seed Corp foundation seed.",
+    recommendedVarieties: [
+      { name: "Kalanamak KN-3 (Notified 2010)", yield: "25-30 q/ha", feature: "First notified UP cultivar, classic rich aroma" },
+      { name: "Bauna Kalanamak 101 (2016)", yield: "38-42 q/ha", feature: "Semi-dwarf lodging-resistant, high grain quality" },
+      { name: "Bauna Kalanamak 102 (2017)", yield: "40-45 q/ha", feature: "Semi-dwarf high yielder notified for Purvanchal" },
+    ],
+    landPrep: "Summer ploughing followed by 2–3 harrowings and puddling; apply Trichoderma 2% WP @ 2.5 kg/ha with 60–75 kg FYM.",
+    irrigation: [
+      { stage: "Transplanting to Tillering", days: "Keep shallow 2–3 cm water" },
+      { stage: "Panicle Initiation & Flowering", days: "Maintain adequate field moisture" },
+    ],
+    fertilizers: "Prefer organic inputs (Vermicompost 5–6 t/ha, Jeevamrit, BGA 12.5 kg/ha) to preserve authentic GI aroma; avoid excess Nitrogen.",
+    weedMgmt: "Hand weeding / conoweeder at 20 and 40 DAT.",
+    majorDiseases: [
+      { name: "Lodging (Tall Landrace)", symptom: "Tall stems falling during wind/rain.", prevention: "Adopt semi-dwarf Bauna Kalanamak-101 or 102." },
+      { name: "Leaf Blast / Blight", symptom: "Spindle lesions on leaves.", prevention: "Trichoderma seed/soil treatment & balanced potash." },
+    ],
+    source: "Krishi Gyan Manjusha Part I (Ch. 4, p. 32)",
+    sourceUrl: "https://www.nduat.org/",
+    updatedAt: "2026-04-01",
+  },
+  "aloo-sample": {
+    slug: "aloo-sample",
+    name_hi: "आलू (रबी)",
+    name_en: "Potato",
+    botanical: "Solanum tuberosum",
+    category_hi: "सब्जियां",
+    category_en: "Vegetables",
+    season_hi: "रबी",
+    season_en: "Rabi",
+    duration: "90 - 110 Days",
+    suitableClimate: "शीतोष्ण जलवायु; कंद बनने हेतु 15–20°C तापमान सर्वोत्तम।",
+    suitableClimate_en: "Cool Rabi season; 15–20°C night temperature ideal for tuberization across Agra, Kannauj, Farrukhabad & Central UP.",
+    soilReq: "जीवांश युक्त भुरभुरी दोमट व बलुई दोमट मिट्टी (pH 5.5–7.0)।",
+    soilReq_en: "Well-drained organic-rich sandy loam soil (pH 5.5–7.0).",
+    sowingPeriod: "अगेती: 15–25 सितम्बर; मुख्य फसल: 15 अक्टूबर–10 नवम्बर।",
+    sowingPeriod_en: "Early: 15–25 Sept; Main Rabi crop: 15 Oct – 10 Nov.",
+    seedRate: "25–30 क्विंटल/हे. (40–50 ग्राम वजन के प्रमाणित बीज कंद)।",
+    seedRate_en: "25–30 q/ha whole disease-free seed tubers (40–50 g each).",
+    recommendedVarieties: [
+      { name: "Kufri Bahar (3797)", yield: "300-350 q/ha", feature: "Most popular white-tuber UP variety, 100–110 days" },
+      { name: "Kufri Anand", yield: "350-400 q/ha", feature: "Resistant to Late Blight, frost tolerant" },
+      { name: "Kufri Chipsona-1 & 3", yield: "300-320 q/ha", feature: "High dry matter processing variety" },
+    ],
+    landPrep: "3–4 deep harrowings followed by plankings; prepare ridges at 60 cm spacing.",
+    irrigation: [
+      { stage: "First Light Irrigation", days: "10–12 days after planting" },
+      { stage: "Stolon & Tuber Initiation", days: "Every 10–12 days (avoid standing water)" },
+    ],
+    fertilizers: "FYM 20–25 t/ha + NPK 150:100:120 kg/ha (half N at planting, half at earthing-up at 25–30 days).",
+    weedMgmt: "Pre-emergence Metribuzin 70% WP @ 750 g/ha or earthing-up at 25–30 days.",
+    majorDiseases: [
+      { name: "Late Blight (पछेती झुलसा)", symptom: "Water-soaked dark spots with white fungal growth under leaves during cloudy humid weather.", prevention: "Preventive spray of Mancozeb 75% WP @ 2.5 g/L; spray Cymoxanil + Mancozeb if symptoms appear." },
+      { name: "Aphids (Virus Vector)", symptom: "Leaf curling & mosaic viral transmission.", prevention: "Remove infected plants and spray Imidacloprid 17.8 SL @ 0.4 ml/L." },
+    ],
+    source: "Krishi Gyan Manjusha / CPRI & NDUAT Advisory",
+    sourceUrl: "https://www.nduat.org/",
+    updatedAt: "2026-04-01",
+  },
+  "chana-sample": {
+    slug: "chana-sample",
+    name_hi: "चना (रबी दलहन)",
+    name_en: "Chickpea / Gram",
+    botanical: "Cicer arietinum",
+    category_hi: "दलहन",
+    category_en: "Pulses",
+    season_hi: "रबी",
+    season_en: "Rabi",
+    duration: "130 - 145 Days",
+    suitableClimate: "शुष्क एवं ठंडा रबी मौसम; बुंदेलखंड व विंध्य क्षेत्र हेतु प्रमुख दलहन।",
+    suitableClimate_en: "Cool, dry Rabi climate; premier pulse crop for Bundelkhand, Vindhya, and rainfed UP plains.",
+    soilReq: "मध्यम से भारी दोमट व मार-काबर मिट्टी (जलभराव न हो)।",
+    soilReq_en: "Medium-to-heavy loam and Bundelkhand soils with good drainage.",
+    sowingPeriod: "अक्टूबर मध्य से 15 नवम्बर।",
+    sowingPeriod_en: "Mid-October to 15 November.",
+    seedRate: "देसी चना: 75–80 किग्रा/हे.; काबुली चना: 90–100 किग्रा/हे.",
+    seedRate_en: "Desi Gram: 75–80 kg/ha; Kabuli: 90–100 kg/ha (Rhizobium + Trichoderma treated).",
+    recommendedVarieties: [
+      { name: "Radhey & Awarodhi", yield: "18-22 q/ha", feature: "Wilt-tolerant popular UP varieties" },
+      { name: "KWR-108 & DCP 92-3", yield: "20-24 q/ha", feature: "High yielding, lodging resistant" },
+      { name: "Uday (KPG-59)", yield: "20-25 q/ha", feature: "Suitable for late sowing after paddy" },
+    ],
+    landPrep: "Deep ploughing once followed by 2 harrowings; conserve moisture with planking.",
+    irrigation: [
+      { stage: "Pre-Flowering", days: "45–55 days after sowing (nipping at 30–35 days boosts branching)" },
+      { stage: "Pod Development", days: "80–90 days if winter rain fails" },
+    ],
+    fertilizers: "NPK 20:40:20 kg/ha + 20 kg Sulphur/ha as basal + Rhizobium & PSB seed culture.",
+    weedMgmt: "Pre-emergence Pendimethalin 30% EC @ 3.3 L/ha or 1 hand weeding at 30 DAS.",
+    majorDiseases: [
+      { name: "Fusarium Wilt (उकठा)", symptom: "Sudden drooping and drying of plants.", prevention: "Seed treatment with Trichoderma viride 4 g/kg + Carboxin; sow Awarodhi/KWR-108." },
+      { name: "Gram Pod Borer (Helicoverpa)", symptom: "Larvae boring into green pods.", prevention: "Install T-shaped bird perches & pheromone traps; spray NPV or Emamectin Benzoate." },
+    ],
+    source: "Krishi Gyan Manjusha Part I (Ch. 7) / IIPR Kanpur",
+    sourceUrl: "https://www.nduat.org/",
+    updatedAt: "2026-04-01",
+  },
+  "makka-sample": {
+    slug: "makka-sample",
+    name_hi: "मक्का (खरीफ, रबी व जायद)",
+    name_en: "Maize",
+    botanical: "Zea mays",
+    category_hi: "अनाज",
+    category_en: "Cereals",
+    season_hi: "खरीफ / रबी / जायद",
+    season_en: "Kharif / Rabi / Zaid",
+    duration: "90 - 110 Days",
+    suitableClimate: "उ.प्र. में तीनों ऋतुओं (खरीफ, रबी एवं जायद) में सफलतापूर्वक उगाई जाने वाली फसल।",
+    suitableClimate_en: "Versatile triple-season UP crop thriving in Kharif (monsoon), Rabi (Bahraich/Purvanchal), and Zaid (spring).",
+    soilReq: "अच्छे जल निकास वाली बलुई दोमट से चिकनी दोमट भूमि (pH 6.0–7.5)।",
+    soilReq_en: "Well-drained sandy loam to clay loam soil (pH 6.0–7.5); zero tolerance to waterlogging.",
+    sowingPeriod: "खरीफ: जून–जुलाई; रबी: अक्टूबर–नवम्बर; जायद: फरवरी–मार्च।",
+    sowingPeriod_en: "Kharif: Jun–Jul; Rabi: Oct–Nov; Zaid: Feb–Mar.",
+    seedRate: "संकर मक्का: 20 किग्रा/हे. (कतार दूरी 60 x 20 सेमी)।",
+    seedRate_en: "Hybrid Maize: 20 kg/ha planted on ridges at 60 × 20 cm spacing.",
+    recommendedVarieties: [
+      { name: "Kanchan & Naveen", yield: "40-45 q/ha", feature: "Early-maturing composites for Kharif/Zaid" },
+      { name: "HQPM-1 / Vivek QPM-9", yield: "55-65 q/ha", feature: "Quality Protein Maize hybrids" },
+      { name: "Prakash /Buland (Rabi)", yield: "70-80 q/ha", feature: "High-yield winter maize hybrids" },
+    ],
+    landPrep: "One deep ploughing + 2 harrowings; ridge-and-furrow sowing strongly recommended during Kharif.",
+    irrigation: [
+      { stage: "Knee-High Stage", days: "25–30 days after sowing" },
+      { stage: "Tasseling & Silking (Critical)", days: "45–60 days after sowing" },
+      { stage: "Grain Filling", days: "70–80 days after sowing" },
+    ],
+    fertilizers: "NPK 120:60:40 kg/ha + Zinc Sulphate 25 kg/ha; apply Nitrogen in 3 splits (basal, knee-high, tasseling).",
+    weedMgmt: "Atrazine 50% WP @ 1.0–1.5 kg a.i./ha within 2 days of sowing or interculture at 20–25 days.",
+    majorDiseases: [
+      { name: "Fall Armyworm (FAW)", symptom: "Ragged window-pane holes in whorl leaves.", prevention: "Install pheromone traps; spray Emamectin Benzoate 5% SG @ 0.4 g/L into whorls." },
+      { name: "Turcicum Leaf Blight", symptom: "Cigar-shaped greyish lesions on lower leaves.", prevention: "Spray Mancozeb 75% WP @ 2.5 g/L at early appearance." },
+    ],
+    source: "Krishi Gyan Manjusha / NDUAT Agronomy",
+    sourceUrl: "https://www.nduat.org/",
+    updatedAt: "2026-04-01",
+  },
 };
 
 const CROP_IMAGES: Record<string, string> = {
@@ -259,6 +450,8 @@ const CROP_IMAGES: Record<string, string> = {
   "aloo-sample": "/crops/potato.jpg",
   "chana-sample": "/crops/gram.jpg",
   "makka-sample": "/crops/maize.jpg",
+  "moong-sample": "/manjusha/zaid-moong-pods.jpg",
+  "kalanamak-sample": "/manjusha/kalanamak-paddy.jpg",
 };
 
 export default function CropDetailPage({
@@ -334,7 +527,7 @@ export default function CropDetailPage({
               {lang === "hi" ? crop.name_hi : crop.name_en}
             </h1>
             <p className="text-sm italic text-[#bbf7d0] font-serif">
-              वानस्पतिक नाम: {crop.botanical}
+              {lang === "hi" ? "वानस्पतिक नाम:" : "Botanical Name:"} {crop.botanical}
             </p>
             <div className="pt-2">
               <span className="text-[11px] text-[#86efac] block">
@@ -358,13 +551,17 @@ export default function CropDetailPage({
             <span className="text-[#86efac] block text-[11px]">
               {lang === "hi" ? "बुवाई समय" : "Sowing Period"}
             </span>
-            <span className="font-bold">{crop.sowingPeriod.slice(0, 24)}...</span>
+            <span className="font-bold">
+              {(lang === "hi" ? crop.sowingPeriod : crop.sowingPeriod_en).slice(0, 28)}
+            </span>
           </div>
           <div>
             <span className="text-[#86efac] block text-[11px]">
               {lang === "hi" ? "बीज दर" : "Seed Rate"}
             </span>
-            <span className="font-bold">{crop.seedRate.slice(0, 24)}...</span>
+            <span className="font-bold">
+              {(lang === "hi" ? crop.seedRate : crop.seedRate_en).slice(0, 28)}
+            </span>
           </div>
           <div>
             <span className="text-[#86efac] block text-[11px]">
@@ -376,7 +573,7 @@ export default function CropDetailPage({
             <span className="text-[#86efac] block text-[11px]">
               {lang === "hi" ? "सत्यापित स्रोत" : "Source"}
             </span>
-            <span className="font-bold">NDUAT अयोध्या</span>
+            <span className="font-bold">{lang === "hi" ? "NDUAT अयोध्या" : "NDUAT Ayodhya"}</span>
           </div>
         </div>
       </div>
@@ -529,26 +726,24 @@ export default function CropDetailPage({
         </div>
       </div>
 
-      {/* Crop-Specific Field Gallery (if available in public/crops/{wheat,rice,maize,sugarcane,jute}) */}
+      {/* Crop-Specific Field Gallery (if available in public/crops/{wheat,rice,maize,sugarcane} or specialty) */}
       {(() => {
         const s = crop.slug.toLowerCase();
         const folder =
           s.includes("gehu") || s.includes("wheat")
             ? "wheat"
-            : s.includes("dhan") || s.includes("rice") || s.includes("paddy")
+            : s.includes("dhan") || s.includes("rice") || s.includes("paddy") || s.includes("kalanamak")
             ? "rice"
             : s.includes("makka") || s.includes("maize")
             ? "maize"
             : s.includes("ganna") || s.includes("sugarcane")
             ? "sugarcane"
-            : s.includes("jute")
-            ? "jute"
-            : null;
-        return folder ? (
+            : "specialty";
+        return (
           <div className="mt-8">
             <CropFieldGallery fixedCrop={folder} initialLimit={8} />
           </div>
-        ) : null;
+        );
       })()}
     </div>
   );

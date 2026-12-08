@@ -54,21 +54,7 @@ export function KisanChatbot() {
         "How much subsidy is on solar pumps?",
       ];
 
-  // Initialize with welcome message
-  useEffect(() => {
-    const saved = localStorage.getItem("uks_chat_history");
-    if (saved) {
-      try {
-        setMessages(JSON.parse(saved));
-      } catch {
-        initDefaultMessage();
-      }
-    } else {
-      initDefaultMessage();
-    }
-  }, [lang]);
-
-  const initDefaultMessage = () => {
+  const initDefaultMessage = React.useCallback(() => {
     const welcome: ChatMessage = {
       id: "msg-init",
       sender: "bot",
@@ -81,10 +67,24 @@ export function KisanChatbot() {
         { label: lang === "hi" ? "सरकारी योजनाएं" : "Govt Schemes", href: "/schemes" },
         { label: lang === "hi" ? "फसल रोग पहचान" : "Crop Diseases", href: "/diseases" },
       ],
-      timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+      timestamp: "",
     };
     setMessages([welcome]);
-  };
+  }, [lang]);
+
+  // Initialize with welcome message
+  useEffect(() => {
+    const saved = localStorage.getItem("uks_chat_history");
+    if (saved) {
+      try {
+        setMessages(JSON.parse(saved));
+      } catch {
+        initDefaultMessage();
+      }
+    } else {
+      initDefaultMessage();
+    }
+  }, [initDefaultMessage]);
 
   // Scroll to bottom on new message
   useEffect(() => {
@@ -244,7 +244,7 @@ export function KisanChatbot() {
 
       {/* Chat Window Popup */}
       {isOpen && (
-        <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[95vw] sm:w-[420px] max-w-[440px] h-[85vh] max-h-[620px] bg-white rounded-2xl shadow-2xl border border-gray-200 flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-200">
+        <div className="fixed bottom-3 left-2.5 right-2.5 sm:left-auto sm:bottom-6 sm:right-6 z-50 w-auto sm:w-[420px] max-w-[440px] h-[82vh] max-h-[620px] bg-white rounded-2xl shadow-2xl border border-gray-200 flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-200">
           {/* Header */}
           <div className="bg-[#14532d] text-white p-4 flex items-center justify-between shadow-xs">
             <div className="flex items-center gap-2.5">

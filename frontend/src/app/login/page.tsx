@@ -59,15 +59,22 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="max-w-md mx-auto px-4 py-12">
+    <div className="max-w-md mx-auto px-3 sm:px-4 py-6 sm:py-12">
       <Breadcrumbs items={[{ label: lang === "hi" ? "लॉगिन" : "Sign In" }]} />
 
-      <div className="bg-white border border-[#e5e7eb] rounded-2xl p-6 sm:p-8 shadow-xs my-6">
+      <div className="bg-white border border-[#e5e7eb] rounded-2xl p-5 sm:p-8 shadow-xs my-5 sm:my-6">
         <div className="text-center mb-6">
-          <div className="size-14 bg-[#dcfce7] text-[#14532d] rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-xs">
-            <Sprout className="size-8 text-[#15803d]" />
+          <div className="size-16 sm:size-20 bg-white border-2 border-[#15803d] rounded-full flex items-center justify-center mx-auto mb-3 shadow-sm p-1 overflow-hidden">
+            <img
+              src="/logo/narendra-krishi-logo.png"
+              alt="NDUAT Ayodhya Official Crest"
+              className="w-full h-full object-contain"
+            />
           </div>
-          <h1 className="text-2xl font-black text-[#14532d]">
+          <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-[#15803d] bg-[#dcfce7] px-2.5 py-0.5 rounded-full border border-[#86efac] mb-2">
+            {lang === "hi" ? "आचार्य नरेन्द्र देव कृषि विश्वविद्यालय, अयोध्या" : "NDUAT Ayodhya • Digital Portal"}
+          </span>
+          <h1 className="text-xl sm:text-2xl font-black text-[#14532d]">
             {lang === "hi" ? "किसान एवं उपयोगकर्ता लॉगिन" : "Farmer & User Login"}
           </h1>
           <p className="text-xs text-[#6b7280] mt-1">
@@ -90,7 +97,7 @@ export default function LoginPage() {
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
             <label className="block text-xs font-bold text-[#14532d] mb-1">
-              {lang === "hi" ? "मोबाइल नंबर अथवा ईमेल *" : "Mobile Number or Email *"}
+              {lang === "hi" ? "मोबाइल नंबर, ईमेल अथवा यूज़रनेम *" : "Mobile, Email or Username *"}
             </label>
             <div className="relative">
               <User className="absolute left-3 top-3 size-4 text-[#9ca3af]" />
@@ -99,7 +106,7 @@ export default function LoginPage() {
                 required
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
-                placeholder={lang === "hi" ? "10-अंकीय मोबाइल नंबर या ईमेल" : "10-digit mobile or email"}
+                placeholder={lang === "hi" ? "मोबाइल नंबर, ईमेल या यूज़रनेम" : "10-digit mobile, email or username"}
                 className="w-full pl-9 pr-3 py-2.5 border border-[#d1d5db] rounded-lg text-sm outline-none focus:border-[#15803d]"
               />
             </div>

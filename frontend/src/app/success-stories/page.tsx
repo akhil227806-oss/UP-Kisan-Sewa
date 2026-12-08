@@ -1,10 +1,9 @@
 "use client";
 
 import React from "react";
-import { Award, Sprout, MapPin, TrendingUp, CheckCircle2 } from "lucide-react";
+import { Award, MapPin, CheckCircle2 } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { SourceBadge } from "@/components/ui/SourceBadge";
 import { Badge } from "@/components/ui/Badge";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/Card";
 import { useI18n } from "@/lib/i18n";
@@ -14,65 +13,65 @@ export default function SuccessStoriesPage() {
 
   const stories = [
     {
-      farmerName_hi: "श्री राम सेवक वर्मा",
-      farmerName_en: "Shri Ram Sewak Verma",
-      district_hi: "बाराबंकी",
-      district_en: "Barabanki",
-      image: "https://images.unsplash.com/photo-1592417817098-8f3d6ef231e2?w=600&auto=format&fit=crop&q=80",
-      innovation_hi: "प्राकृतिक खेती एवं मेंथा के साथ सहफसली खेती",
-      innovation_en: "Natural Farming & Mentha Intercropping",
-      achievement_hi: "लागत में 40% कमी एवं शुद्ध लाभ में ₹1.5 लाख प्रति एकड़ की वृद्धि।",
-      achievement_en: "40% reduction in cultivation cost and ₹1.5 Lakh/acre net profit boost.",
-      story_hi: "एनडीयूएटी केवीके से प्रशिक्षण प्राप्त कर रासायनिक खादों का प्रयोग बंद किया और जीवामृत व घनजीवामृत का प्रयोग शुरू किया। मिट्टी की जलधारण क्षमता बढ़ी।",
-      story_en: "Trained by NDUAT KVK to transition from synthetic inputs to Jeevamrit and bio-formulations, improving soil organic matter and water retention.",
-      verifiedBy_hi: "केवीके हैदरगढ़, बाराबंकी",
-      verifiedBy_en: "KVK Haidergarh, Barabanki",
+      farmerName_hi: "कालानमक धान संरक्षण एवं ODOP मॉडल",
+      farmerName_en: "Kalanamak Rice Revival & ODOP Model",
+      district_hi: "सिद्धार्थनगर (पूर्वांचल)",
+      district_en: "Siddharthnagar (Purvanchal)",
+      image: "/manjusha/kalanamak-paddy.jpg",
+      innovation_hi: "काला नमक KN-3 व बौना काला नमक-101/102 की वैज्ञानिक खेती",
+      innovation_en: "Released Dwarfed Cultivars KN-3, Bauna Kalanamak-101 & 102",
+      achievement_hi: "विलुप्त होती 3000 वर्ष पुरानी सुगंधित किस्म का 2,000 हे. से पुनः विस्तार एवं भौगोलिक संकेतक (GI) संरक्षण।",
+      achievement_en: "Revived historic aromatic Purvanchal rice from <2,000 ha decline through PPV&FRA (2012) registration and ODOP branding.",
+      story_hi: "उत्तर प्रदेश सरकार की 'एक जिला एक उत्पाद' नीति व उच्च उपजशील बौनी प्रजातियों (2016 व 2017) के विकास से पूर्वांचल के किसानों को पुनः उच्च बाजार मूल्य मिल रहा है।",
+      story_en: "Before 2010, tall Kalanamak plants suffered lodging and low yield. With UP Agriculture notification of Kalanamak KN-3 (2010), Bauna Kalanamak-101 (2016), and 102 (2017), plus organic cultivation, Siddharthnagar farmers regained profitability.",
+      verifiedBy_hi: "कृषि ज्ञान मंजूषा भाग-1 (अध्याय 4, पृ. 32)",
+      verifiedBy_en: "Krishi Gyan Manjusha Part I (Ch. 4, p. 32)",
     },
     {
-      farmerName_hi: "श्रीमती कांति देवी",
-      farmerName_en: "Smt. Kanti Devi",
-      district_hi: "अयोध्या",
-      district_en: "Ayodhya",
-      image: "https://images.unsplash.com/photo-1541832676-9b763b0239ab?w=600&auto=format&fit=crop&q=80",
-      innovation_hi: "महिला स्वयं सहायता समूह द्वारा बटन व ढींगरी मशरूम उत्पादन",
-      innovation_en: "Self Help Group Mushroom Enterprise",
-      achievement_hi: "प्रति माह ₹25,000 की अतिरिक्त पारिवारिक आय।",
-      achievement_en: "Monthly supplementary income of ₹25,000 and rural employment.",
-      story_hi: "कृषि विज्ञान केंद्र कुमारगंज से मशरूम स्पॉन एवं कंपोस्ट तैयार करने का प्रशिक्षण प्राप्त किया। अब गाँव की 15 अन्य महिलाओं को भी स्वरोजगार से जोड़ा है।",
-      story_en: "Acquired training in oyster & button mushroom cultivation from KVK Kumarganj. Currently empowers 15 village women with sustainable livelihoods.",
-      verifiedBy_hi: "एनडीयूएटी प्रसार निदेशालय",
-      verifiedBy_en: "NDUAT Directorate of Extension",
+      farmerName_hi: "गौ-आधारित प्राकृतिक एवं कम्पोस्ट उद्यम",
+      farmerName_en: "Cow-Based Natural Farming & Compost Enterprise",
+      district_hi: "अवध एवं मध्य उ.प्र.",
+      district_en: "Awadh & Central UP",
+      image: "/manjusha/vermicompost.jpg",
+      innovation_hi: "जीवामृत, वर्मीकम्पोस्ट एवं गाजर घास (पार्थेनियम) से जैविक खाद",
+      innovation_en: "Jeevamrit, Vermicompost & Parthenium Bio-Composting",
+      achievement_hi: "प्रति 100 किग्रा गाजर घास से 37–45 किग्रा कम्पोस्ट तथा 5–6 टन/हे. वर्मी कम्पोस्ट से रासायनिक लागत में भारी कमी।",
+      achievement_en: "Converts 100 kg harmful Parthenium weed into 37–45 kg clean compost in 4–5 months, alongside 1.0–1.5% N-rich vermicompost units.",
+      story_hi: "कृषि विभाग की संस्तुति के अनुसार देशी गाय के गोबर से 1 ग्राम में 300–500 करोड़ लाभदायक सूक्ष्मजीव मिलते हैं। जीवामृत व वर्मी कम्पोस्ट अपनाकर कृषक स्वयं खाद व रोजगार दोनों सृजित कर रहे हैं।",
+      story_en: "As documented in Manjusha Ch. 96, 99 & 112, 1 gram of indigenous cow dung hosts 300–500 crore beneficial microbes. Farmers adopting vermicompost sheds and Jeevamrit drums slash synthetic fertilizer bills while selling packaged compost (1–50 kg bags).",
+      verifiedBy_hi: "कृषि ज्ञान मंजूषा भाग-2 (अध्याय 96, 99 व 112)",
+      verifiedBy_en: "Krishi Gyan Manjusha Part II (Ch. 96, 99 & 112)",
     },
     {
-      farmerName_hi: "श्री दिनेश चन्द्र त्रिपाठी",
-      farmerName_en: "Shri Dinesh Chandra Tripathi",
-      district_hi: "सुल्तानपुर",
-      district_en: "Sultanpur",
-      image: "https://images.unsplash.com/photo-1589923188900-85dae523342b?w=600&auto=format&fit=crop&q=80",
-      innovation_hi: "ड्रिप सिंचाई व मल्चिंग से शिमला मिर्च व तरबूज की संरक्षित खेती",
-      innovation_en: "Precision Drip & Mulch Vegetable Farming",
-      achievement_hi: "पारंपरिक धान-गेहूँ चक्र की तुलना में 3 गुना अधिक शुद्ध आय।",
-      achievement_en: "3X higher net return compared to traditional cereal mono-cropping.",
-      story_hi: "उद्यान विभाग की 50% सब्सिडी योजना से ड्रिप सिंचाई संयंत्र स्थापित किया। कम पानी और नियंत्रित पोषक तत्वों से बंपर पैदावार प्राप्त की।",
-      story_en: "Installed drip irrigation system under 50% state subsidy, achieving bumper bell pepper harvest with 40% water conservation.",
-      verifiedBy_hi: "केवीके कटका, सुल्तानपुर",
-      verifiedBy_en: "KVK Katka, Sultanpur",
+      farmerName_hi: "सूक्ष्म सिंचाई व मशरूम विविधीकरण मॉडल",
+      farmerName_en: "Drip Horticulture & Mushroom Value Addition",
+      district_hi: "अयोध्या व बाराबंकी",
+      district_en: "Ayodhya & Barabanki",
+      image: "/manjusha/mushroom-cultivation.jpg",
+      innovation_hi: "पराली उपयोग से मशरूम उत्पादन एवं ड्रिप-मल्च आधारित बागवानी",
+      innovation_en: "Straw-Based Mushroom Enterprise & Plastic-Mulch Drip Horticulture",
+      achievement_hi: "धान-गेहूँ के भूसे से शून्य अपशिष्ट आय तथा स्ट्रॉबेरी/सब्जी खेती में 40% तक सिंचाई जल की बचत।",
+      achievement_en: "Zero-waste conversion of cereal straw into high-protein mushroom harvests paired with drip-mulched strawberry & vegetable cultivation.",
+      story_hi: "एनडीयूएटी एवं उ.प्र. कृषि विभाग के प्रशिक्षण से लघु एवं महिला स्वयं सहायता समूह समूह पराली जलाने के बजाय उससे मशरूम स्पॉन व कम्पोस्ट द्वारा वर्ष भर अतिरिक्त आय अर्जित कर रहे हैं।",
+      story_en: "Supported by KVK training programs, rural self-help groups and smallholder farmers convert surplus paddy and wheat straw into profitable Button & Oyster mushroom beds while adopting plastic mulch and drip fertigation.",
+      verifiedBy_hi: "कृषि ज्ञान मंजूषा भाग-2 (अध्याय 78, 85 व 93)",
+      verifiedBy_en: "Krishi Gyan Manjusha Part II (Ch. 78, 85 & 93)",
     },
   ];
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
       <Breadcrumbs
-        items={[{ label: lang === "hi" ? "सफलता की कहानियाँ" : "Success Stories" }]}
+        items={[{ label: lang === "hi" ? "सफलता के मॉडल" : "Success Models" }]}
       />
 
       <div className="my-6">
         <SectionHeader
-          title={lang === "hi" ? "उत्तर प्रदेश के प्रगतिशील किसानों की सफलता की कहानियाँ" : "Farmer Success Stories"}
+          title={lang === "hi" ? "उत्तर प्रदेश के सफल कृषि एवं नवाचार मॉडल" : "Verified UP Agricultural Success Models"}
           subtitle={
             lang === "hi"
-              ? "केवीके एवं एनडीयूएटी वैज्ञानिकों के मार्गदर्शन में नवाचार कर स्वावलंबी बने किसानों के वास्तविक प्रेरणादायक अनुभव"
-              : "Documented case studies of progressive farmers adopting modern agronomic practices in Uttar Pradesh"
+              ? "उ.प्र. कृषि विभाग (कृषि ज्ञान मंजूषा) एवं एनडीयूएटी द्वारा प्रलेखित वास्तविक कृषि नवाचार एवं विविधीकरण मॉडल"
+              : "Documented agricultural diversification, GI crop revival, and sustainable farming models from UP Agriculture Department's Krishi Gyan Manjusha"
           }
         />
       </div>
@@ -108,7 +107,7 @@ export default function SuccessStoriesPage() {
               <CardContent className="space-y-3 pt-4 text-xs sm:text-sm">
                 <div className="p-3 bg-[#f0fdf4] border border-[#bbf7d0] rounded-lg">
                   <span className="font-bold text-[#14532d] block text-xs mb-0.5">
-                    {lang === "hi" ? "उपलब्धि व प्रभाव:" : "Key Achievement:"}
+                    {lang === "hi" ? "मुख्य परिणाम:" : "Documented Impact:"}
                   </span>
                   <p className="text-[#15803d] font-semibold">
                     {lang === "hi" ? st.achievement_hi : st.achievement_en}
@@ -117,7 +116,7 @@ export default function SuccessStoriesPage() {
 
                 <div>
                   <span className="font-bold text-[#374151] block text-xs mb-0.5">
-                    {lang === "hi" ? "सफलता गाथा:" : "Case Summary:"}
+                    {lang === "hi" ? "मॉडल सारांश:" : "Field Summary:"}
                   </span>
                   <p className="text-[#4b5563] leading-relaxed">
                     {lang === "hi" ? st.story_hi : st.story_en}
@@ -129,7 +128,7 @@ export default function SuccessStoriesPage() {
             <div className="p-3 bg-[#f8faf5] border-t border-[#e5e7eb] flex items-center justify-between text-[11px] text-[#6b7280]">
               <span className="flex items-center gap-1">
                 <CheckCircle2 className="size-3.5 text-[#15803d]" />
-                <span>{lang === "hi" ? `सत्यापित: ${st.verifiedBy_hi}` : `Verified: ${st.verifiedBy_en}`}</span>
+                <span>{lang === "hi" ? `स्रोत: ${st.verifiedBy_hi}` : `Source: ${st.verifiedBy_en}`}</span>
               </span>
             </div>
           </Card>

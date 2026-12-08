@@ -146,7 +146,7 @@ def generate_otp_email_html(otp_code: str, farmer_name: str) -> str:
     
     <div class="footer">
       <p style="margin: 0 0 6px;">आधिकारिक डिजिटल कृषि सहायता मंच | उ.प्र. कृषि संदर्शिका</p>
-      <p style="margin: 0;">सहायता हेल्पलाइन: 1800-180-1551 (टोल-फ्री)</p>
+      <p style="margin: 0;">NDUAT ATIC हेल्पलाइन: 1800-180-4229 | किसान कॉल सेंटर: 1800-180-1551</p>
     </div>
   </div>
 </body>

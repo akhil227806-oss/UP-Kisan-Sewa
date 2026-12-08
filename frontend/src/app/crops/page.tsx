@@ -20,7 +20,9 @@ const CROP_IMAGES: Record<string, string> = {
   "aloo-sample": "/crops/potato.jpg",
   "chana-sample": "/crops/gram.jpg",
   "makka-sample": "/crops/maize.jpg",
-  "jute-sample": "/crops/jute/jute001a.jpeg",
+  "moong-sample": "/manjusha/zaid-moong-pods.jpg",
+  "kalanamak-sample": "/manjusha/kalanamak-paddy.jpg",
+  "millets-sample": "/manjusha/shree-anna-ramdana.jpg",
 };
 
 export default function CropsPage() {
@@ -31,29 +33,48 @@ export default function CropsPage() {
   const [liveCrops, setLiveCrops] = useState<any[]>([]);
 
   useEffect(() => {
-    fetch("/api/v1/crops?page_size=50")
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      const seasonParam = params.get("season")?.toLowerCase();
+      if (seasonParam && ["all", "kharif", "rabi", "zaid", "annual"].includes(seasonParam)) {
+        setActiveSeason(seasonParam);
+      }
+      const qParam = params.get("q");
+      if (qParam) {
+        setSearch(qParam);
+      }
+    }
+
+    fetch("/api/v1/crops?page_size=50", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (data && Array.isArray(data.items) && data.items.length > 0) {
-          const mapped = data.items.map((c: any) => ({
-            slug: c.slug,
-            name_hi: c.name_hi,
-            name_en: c.name_en,
-            botanical: c.botanical || "",
-            category_hi: c.category_hi || "अनाज",
-            category_en: c.category_en || "Cereals",
-            category_id: c.category || "cereal",
-            season_hi: c.season_hi || "रबी",
-            season_en: c.season_en || "Rabi",
-            season_id: Array.isArray(c.seasons) ? c.seasons[0] : "rabi",
-            duration: c.duration || "120 दिन",
-            sowing: c.sowing_period || "समय से बुवाई",
-            zones: ["समस्त उत्तर प्रदेश"],
-            summary_hi: c.suitable_climate || "",
-            summary_en: "",
-            source: c.source || "NDUAT कुमारगंज",
-            updatedAt: "2026-11-22",
-          }));
+          const mapped = data.items.map((c: any) => {
+            const seasonList = Array.isArray(c.seasons) && c.seasons.length > 0 ? c.seasons : ["rabi"];
+            return {
+              slug: c.slug,
+              name_hi: c.name_hi,
+              name_en: c.name_en,
+              botanical: c.botanical || "",
+              category_hi: c.category_hi || "अनाज",
+              category_en: c.category_en || "Cereals",
+              category_id: c.category || "cereal",
+              season_hi: c.season_hi || (seasonList[0] === "kharif" ? "खरीफ" : seasonList[0] === "zaid" ? "जायद" : seasonList[0] === "annual" ? "वार्षिक" : "रबी"),
+              season_en: c.season_en || seasonList.map((s: string) => s.charAt(0).toUpperCase() + s.slice(1)).join(" / "),
+              season_id: seasonList[0],
+              seasons: seasonList,
+              duration: c.duration || "120 दिन",
+              duration_en: c.duration_en || (c.duration ? c.duration.replace("दिन", "Days").replace("माह", "Months") : "120 Days"),
+              sowing: c.sowing_period || "समय से बुवाई",
+              sowing_en: c.sowing_period_en || "Recommended regional sowing window",
+              zones: ["समस्त उत्तर प्रदेश"],
+              zones_en: ["All UP Agro-Climatic Zones"],
+              summary_hi: c.suitable_climate || "",
+              summary_en: c.suitable_climate_en || `Recommended UP agronomy package for ${c.name_en || c.name_hi} sourced from Krishi Gyan Manjusha & NDUAT.`,
+              source: c.source || "NDUAT Kumarganj / Manjusha",
+              updatedAt: "2026-04-01",
+            };
+          });
           setLiveCrops(mapped);
         }
       })
@@ -65,6 +86,7 @@ export default function CropsPage() {
     { id: "kharif", label_hi: "खरीफ", label_en: "Kharif" },
     { id: "rabi", label_hi: "रबी", label_en: "Rabi" },
     { id: "zaid", label_hi: "जायद", label_en: "Zaid" },
+    { id: "annual", label_hi: "वार्षिक", label_en: "Annual" },
   ];
 
   const categories = [
@@ -90,10 +112,13 @@ export default function CropsPage() {
       season_en: "Rabi",
       season_id: "rabi",
       duration: "115-130 दिन",
+      duration_en: "115–130 Days",
       sowing: "15 नवम्बर - 15 दिसम्बर",
+      sowing_en: "15 Nov – 15 Dec (Timely)",
       zones: ["पूर्वी मैदानी क्षेत्र", "मध्य क्षेत्र"],
+      zones_en: ["All 9 UP Zones (K-9107, DBW-187, KRL-19)"],
       summary_hi: "उ.प्र. की प्रमुख खाद्यान्न रबी फसल। समशीतोष्ण जलवायु, दोमट व बलुई दोमट मिट्टी उपयुक्त।",
-      summary_en: "Major food grain Rabi crop of UP. Requires temperate climate and loamy soil.",
+      summary_en: "UP's primary Rabi grain crop. Zone-matched varieties include DBW-187, HD-2967, PBW-343, and KRL-19/210 for sodic soils.",
       source: "NDUAT / Directorate of Extension",
       updatedAt: "2026-03-15",
     },
@@ -109,10 +134,13 @@ export default function CropsPage() {
       season_en: "Kharif",
       season_id: "kharif",
       duration: "120-140 दिन",
+      duration_en: "120–140 Days",
       sowing: "15 जून - 15 जुलाई",
+      sowing_en: "20 May–20 Jun (Nursery) / Jun–Jul (Transplant)",
       zones: ["समस्त उत्तर प्रदेश"],
-      summary_hi: "खरीफ मौसम की मुख्य खाद्यान्न फसल। गर्म व नम जलवायु, मटियार दोमट भूमि सर्वोत्तम।",
-      summary_en: "Main staple food crop of Kharif season. Requires warm and humid climate.",
+      zones_en: ["Eastern, North-Eastern & Tarai Zones"],
+      summary_hi: "खरीफ मौसम की मुख्य खाद्यान्न फसल। नरेंद्र-359, सरजू-52 व एनडीआर-2064 प्रमुख किस्में।",
+      summary_en: "Primary Kharif staple grain. Recommended varieties include Narendra-359, Sarjoo-52, NDR-2064, and Shushk Samrat.",
       source: "NDUAT / Directorate of Extension",
       updatedAt: "2026-03-10",
     },
@@ -128,10 +156,13 @@ export default function CropsPage() {
       season_en: "Kharif",
       season_id: "kharif",
       duration: "150-180 दिन",
+      duration_en: "150–180 Days",
       sowing: "जून का दूसरा पखवाड़ा",
+      sowing_en: "Late June – July",
       zones: ["बुंदेलखंड", "पूर्वी उ.प्र."],
+      zones_en: ["Bundelkhand, Central & Eastern UP"],
       summary_hi: "प्रमुख दलहनी फसल जो मिट्टी में नाइट्रोजन स्थिरीकरण कर उर्वरता बढ़ाती है।",
-      summary_en: "Major pulse crop that enriches soil through atmospheric nitrogen fixation.",
+      summary_en: "Major Kharif pulse crop that fixes atmospheric nitrogen and thrives across Central, Eastern & Bundelkhand belts.",
       source: "ICAR-IIPR / NDUAT",
       updatedAt: "2026-02-28",
     },
@@ -147,10 +178,13 @@ export default function CropsPage() {
       season_en: "Rabi",
       season_id: "rabi",
       duration: "105-125 दिन",
+      duration_en: "105–125 Days",
       sowing: "अक्टूबर प्रथम पखवाड़ा",
+      sowing_en: "1–15 October",
       zones: ["पश्चिमी उ.प्र.", "मध्य क्षेत्र"],
-      summary_hi: "रबी मौसम की सबसे महत्वपूर्ण तिलहनी फसल। कम सिंचाई में उत्तम पैदावार।",
-      summary_en: "Prominent oilseed crop of Rabi requiring low irrigation.",
+      zones_en: ["Western, Central & Eastern Plains"],
+      summary_hi: "रबी मौसम की सबसे महत्वपूर्ण तिलहनी फसल। नरेंद्र राई-1 (40-41% तेल)।",
+      summary_en: "Leading Rabi oilseed crop of UP (40–41% oil). Metalaxyl (6g/kg) seed dressing prevents White Rust.",
       source: "NDUAT Directorate of Research",
       updatedAt: "2026-03-01",
     },
@@ -166,10 +200,13 @@ export default function CropsPage() {
       season_en: "Annual",
       season_id: "kharif",
       duration: "10-12 माह",
-      sowing: "फरवरी-मार्च (वसंतकालीन) / अक्टूबर (शरदकालीन)",
-      zones: ["तराई क्षेत्र", "पश्चिमी उ.प्र."],
-      summary_hi: "उत्तर प्रदेश की प्रमुख व्यावसायिक नकदी फसल। ट्रेंच विधि से बुवाई अधिक लाभदायक।",
-      summary_en: "Key cash commercial crop of Uttar Pradesh.",
+      duration_en: "10–12 Months",
+      sowing: "फरवरी-मार्च / अक्टूबर",
+      sowing_en: "Feb–Mar (Spring) / Oct (Autumn Sahfasli)",
+      zones: ["तराई क्षेत्र", "पश्चिमी व पूर्वी उ.प्र."],
+      zones_en: ["Tarai, Western & Eastern UP"],
+      summary_hi: "उत्तर प्रदेश की प्रमुख नकदी फसल। शरदकालीन गन्ने के साथ सरसों, मसूर व आलू सहफसली लाभकारी।",
+      summary_en: "UP's premier commercial crop. Intercropping autumn cane with lentil, mustard, or potato multiplies farm income.",
       source: "UP Council of Sugarcane Research / NDUAT",
       updatedAt: "2026-03-05",
     },
@@ -185,43 +222,65 @@ export default function CropsPage() {
       season_en: "Zaid",
       season_id: "zaid",
       duration: "60-65 दिन",
+      duration_en: "60–65 Days",
       sowing: "मार्च से अप्रैल",
+      sowing_en: "March – April",
       zones: ["समस्त उत्तर प्रदेश"],
+      zones_en: ["All UP Zones"],
       summary_hi: "गेहूँ कटाई के बाद जायद में ली जाने वाली 60 दिन की अल्पावधि दलहनी फसल।",
-      summary_en: "Short duration (60-day) summer pulse crop suitable post-wheat harvest.",
+      summary_en: "Short-duration (60–65 day) Zaid pulse sown after wheat/mustard harvest to fix soil nitrogen.",
       source: "NDUAT Extension Bulletin",
       updatedAt: "2026-03-12",
     },
     {
-      slug: "jute-sample",
-      name_hi: "जूट (पटसन)",
-      name_en: "Jute",
-      botanical: "Corchorus olitorius",
-      category_hi: "व्यावसायिक",
-      category_en: "Commercial",
-      category_id: "commercial",
+      slug: "kalanamak-sample",
+      name_hi: "कालानमक धान",
+      name_en: "Kalanamak Aromatic Rice",
+      botanical: "Oryza sativa (ODOP / GI)",
+      category_hi: "अनाज",
+      category_en: "Cereals",
+      category_id: "cereal",
       season_hi: "खरीफ",
       season_en: "Kharif",
       season_id: "kharif",
-      duration: "120-135 दिन",
-      sowing: "अप्रैल से मई",
-      zones: ["तराई क्षेत्र", "पूर्वी मैदानी क्षेत्र"],
-      summary_hi: "तराई व पूर्वी उ.प्र. की प्रमुख रेशा एवं व्यावसायिक फसल। गर्म व नम जलवायु तथा कछारी दोमट मिट्टी उपयुक्त।",
-      summary_en: "Important commercial fibre crop for Tarai and Eastern UP regions requiring warm humid climate.",
-      source: "ICAR-CRIJAF / NDUAT",
-      updatedAt: "2026-03-15",
+      duration: "135-145 दिन",
+      duration_en: "135–145 Days",
+      sowing: "जून-जुलाई",
+      sowing_en: "June – July (Nursery / Transplant)",
+      zones: ["सिद्धार्थनगर", "उत्तर-पूर्वी मैदानी क्षेत्र"],
+      zones_en: ["Siddharthnagar & Purvanchal Zone"],
+      summary_hi: "पूर्वांचल की ऐतिहासिक सुगंधित व औषधीय किस्म। प्रमुख अधिसूचित प्रजातियाँ: KN-3, बौना कालानमक-101 व 102।",
+      summary_en: "Purvanchal's historic GI-protected aromatic rice (Siddharthnagar ODOP). Notified varieties: Kalanamak KN-3, Bauna Kalanamak-101 & 102.",
+      source: "Krishi Gyan Manjusha Part I (Ch. 4)",
+      updatedAt: "2026-04-01",
     },
   ];
 
-  const allCrops = liveCrops.length > 0 ? liveCrops : sampleCrops;
+  const allCrops = React.useMemo(() => {
+    const bySlug = new Map<string, any>();
+    sampleCrops.forEach((c) =>
+      bySlug.set(c.slug, { ...c, seasons: (c as any).seasons || [c.season_id] })
+    );
+    liveCrops.forEach((c) => {
+      const existing = bySlug.get(c.slug);
+      bySlug.set(c.slug, existing ? { ...existing, ...c, seasons: c.seasons || existing.seasons } : c);
+    });
+    return Array.from(bySlug.values());
+  }, [liveCrops]);
 
   const filteredCrops = allCrops.filter((crop) => {
-    const matchSeason = activeSeason === "all" || crop.season_id === activeSeason;
+    const cropSeasons: string[] = Array.isArray(crop.seasons) ? crop.seasons : [crop.season_id];
+    const matchSeason =
+      activeSeason === "all" ||
+      cropSeasons.includes(activeSeason) ||
+      (activeSeason === "kharif" && cropSeasons.includes("annual"));
     const matchCategory = activeCategory === "all" || crop.category_id === activeCategory;
+    const q = search.trim().toLowerCase();
     const matchSearch =
-      search.trim() === "" ||
-      crop.name_hi.includes(search) ||
-      crop.name_en.toLowerCase().includes(search.toLowerCase());
+      q === "" ||
+      crop.name_hi.toLowerCase().includes(q) ||
+      crop.name_en.toLowerCase().includes(q) ||
+      (crop.summary_en && crop.summary_en.toLowerCase().includes(q));
     return matchSeason && matchCategory && matchSearch;
   });
 
@@ -310,12 +369,12 @@ export default function CropsPage() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                   <div className="absolute top-3 right-3">
                     <Badge variant="accent" size="sm" className="shadow-md">
-                      {crop.season_hi}
+                      {lang === "hi" ? crop.season_hi : crop.season_en}
                     </Badge>
                   </div>
                   <div className="absolute bottom-3 left-3 text-white">
                     <h3 className="font-black text-lg drop-shadow-md">
-                      {crop.name_hi} ({crop.name_en})
+                      {lang === "hi" ? `${crop.name_hi} (${crop.name_en})` : crop.name_en}
                     </h3>
                     <p className="text-[11px] italic text-[#fef08a] drop-shadow-xs">
                       {crop.botanical}
@@ -330,18 +389,28 @@ export default function CropsPage() {
 
                   <div className="grid grid-cols-2 gap-2 text-xs bg-[#f8faf5] p-3 rounded-lg border border-[#e5e7eb]">
                     <div>
-                      <span className="text-[#6b7280] block">बुवाई समय:</span>
-                      <span className="font-semibold text-[#14532d]">{crop.sowing}</span>
+                      <span className="text-[#6b7280] block">
+                        {lang === "hi" ? "बुवाई समय:" : "Sowing Window:"}
+                      </span>
+                      <span className="font-semibold text-[#14532d]">
+                        {lang === "hi" ? crop.sowing : (crop.sowing_en || crop.sowing)}
+                      </span>
                     </div>
                     <div>
-                      <span className="text-[#6b7280] block">फसल अवधि:</span>
-                      <span className="font-semibold text-[#14532d]">{crop.duration}</span>
+                      <span className="text-[#6b7280] block">
+                        {lang === "hi" ? "फसल अवधि:" : "Duration:"}
+                      </span>
+                      <span className="font-semibold text-[#14532d]">
+                        {lang === "hi" ? crop.duration : (crop.duration_en || crop.duration)}
+                      </span>
                     </div>
                   </div>
 
                   <div className="text-[11px] text-[#4b5563]">
-                    <span className="font-semibold text-[#14532d]">उपयुक्त क्षेत्र: </span>
-                    {crop.zones.join(", ")}
+                    <span className="font-semibold text-[#14532d]">
+                      {lang === "hi" ? "उपयुक्त क्षेत्र: " : "Suitable Zones: "}
+                    </span>
+                    {(lang === "hi" ? crop.zones : (crop.zones_en || crop.zones)).join(", ")}
                   </div>
                 </CardContent>
               </div>

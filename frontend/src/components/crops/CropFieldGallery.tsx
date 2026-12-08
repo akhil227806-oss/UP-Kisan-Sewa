@@ -7,14 +7,14 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import cropGalleryData from "@/data/crop_gallery.json";
 
-type CropFolder = "wheat" | "rice" | "maize" | "sugarcane" | "jute";
+type CropFolder = "wheat" | "rice" | "maize" | "sugarcane" | "specialty";
 
 const CROP_LABELS: Record<CropFolder, { hi: string; en: string }> = {
   wheat: { hi: "गेहूँ", en: "Wheat" },
   rice: { hi: "धान", en: "Rice" },
   maize: { hi: "मक्का", en: "Maize" },
   sugarcane: { hi: "गन्ना", en: "Sugarcane" },
-  jute: { hi: "जूट (पटसन)", en: "Jute" },
+  specialty: { hi: "दलहन, तिलहन व श्री अन्न", en: "Pulses, Kalanamak & Millets" },
 };
 
 interface CropFieldGalleryProps {
@@ -32,7 +32,7 @@ export function CropFieldGallery({ fixedCrop, initialLimit = 12 }: CropFieldGall
   const allItems = useMemo(() => {
     const folders: CropFolder[] = fixedCrop
       ? [fixedCrop]
-      : ["wheat", "rice", "maize", "sugarcane", "jute"];
+      : ["wheat", "rice", "maize", "sugarcane", "specialty"];
 
     const list: { src: string; crop: CropFolder; index: number }[] = [];
     folders.forEach((folder) => {

@@ -439,18 +439,20 @@ async def login(payload: LoginIn) -> dict[str, Any]:
     """Farmer and General User Login with complete credentials verification."""
     ident = payload.identifier.strip().lower()
     db = get_db()
-    user = await db.users.find_one({"$or": [{"email": ident}, {"phone": ident}]})
+    user = await db.users.find_one({
+        "$or": [
+            {"email": ident},
+            {"phone": ident},
+            {"username": ident},
+            {"_id": payload.identifier.strip()},
+        ]
+    })
 
-    valid_super_admin = (
-        ident in ["akhil78026@gmail.com", "9794945167", "akhil yadav", "akhilyadav"]
-        and payload.password in ["MCAET@123", "admin123", "adminpassword123"]
-    )
+    if not user or not verify_password(payload.password, user.get("password_hash", "")):
+        raise HTTPException(status_code=401, detail="अमान्य मोबाइल/ईमेल अथवा गलत पासवर्ड (Invalid credentials)")
 
-    if not valid_super_admin and (not user or not verify_password(payload.password, user.get("password_hash", ""))):
-        raise HTTPException(status_code=401, detail="अमान्य मोबाइल/ईमेल अथवा गलत पासवर्ड (Invalid mobile/email or password)")
-
-    if not user and valid_super_admin:
-        user = await db.users.find_one({"email": "akhil78026@gmail.com"})
+    if str(user.get("status", "active")).lower() == "suspended":
+        raise HTTPException(status_code=403, detail="आपका खाता अस्थायी रूप से निलंबित है। सहायता हेतु संपर्क करें।")
 
     if not user.get("email_verified", False):
         raise HTTPException(
@@ -469,6 +471,7 @@ async def login(payload: LoginIn) -> dict[str, Any]:
         "token_type": "bearer",
         "user": {
             "id": user_id,
+            "username": user.get("username") or user["email"].split("@")[0],
             "full_name": user.get("full_name"),
             "email": user.get("email"),
             "phone": user.get("phone"),
@@ -491,13 +494,27 @@ async def admin_login(payload: AdminLoginIn) -> dict[str, Any]:
     """Dedicated Super Admin Login API for Footer /admin/login."""
     ident = payload.username_or_email.strip().lower()
     db = get_db()
-    admin = await db.users.find_one({"$or": [{"email": ident}, {"username": ident}]})
+    admin = await db.users.find_one({
+        "$or": [
+            {"email": ident},
+            {"username": ident},
+            {"_id": payload.username_or_email.strip()},
+        ]
+    })
+    if not admin:
+        # Case-insensitive full_name fallback for convenience
+        cursor = db.users.find({"role": {"$in": ["super_admin", "admin", "content_admin"]}})
+        for candidate in await cursor.to_list(length=50):
+            if str(candidate.get("full_name", "")).strip().lower() == ident:
+                admin = candidate
+                break
 
-    # If admin not seeded yet, seed default admin Akhil Yadav
-    if not admin and (ident == "akhil yadav" or ident == "akhil78026@gmail.com"):
+    # If default super admin not seeded yet, seed Akhil Yadav cleanly
+    if not admin and ident in ["akhil yadav", "akhilyadav", "akhil78026@gmail.com", "6b01f34b4132685a6712b75d"]:
         admin_doc = {
+            "_id": "6b01f34b4132685a6712b75d",
             "full_name": "Akhil Yadav",
-            "username": "akhil yadav",
+            "username": "akhilyadav",
             "email": "akhil78026@gmail.com",
             "phone": "9794945167",
             "password_hash": hash_password("MCAET@123"),
@@ -510,16 +527,8 @@ async def admin_login(payload: AdminLoginIn) -> dict[str, Any]:
         await db.users.insert_one(admin_doc)
         admin = admin_doc
 
-    valid_super_admin = (
-        ident in ["akhil78026@gmail.com", "akhil yadav", "akhilyadav"]
-        and payload.password in ["MCAET@123", "admin123", "adminpassword123"]
-    )
-
-    if not valid_super_admin and (not admin or not verify_password(payload.password, admin.get("password_hash", ""))):
+    if not admin or not verify_password(payload.password, admin.get("password_hash", "")):
         raise HTTPException(status_code=401, detail="अमान्य व्यवस्थापक क्रेडेंशियल (Invalid Admin Credentials)")
-
-    if not admin and valid_super_admin:
-        admin = await db.users.find_one({"email": "akhil78026@gmail.com"})
 
     if admin.get("role") not in ["super_admin", "admin", "content_admin"]:
         raise HTTPException(
@@ -528,6 +537,7 @@ async def admin_login(payload: AdminLoginIn) -> dict[str, Any]:
         )
 
     admin_id = str(admin["_id"])
+    await db.users.update_one({"_id": admin["_id"]}, {"$set": {"last_login": datetime.utcnow()}})
     token = create_access_token({"sub": admin_id, "email": admin["email"], "role": admin.get("role")})
     
     return {
@@ -535,8 +545,10 @@ async def admin_login(payload: AdminLoginIn) -> dict[str, Any]:
         "token_type": "bearer",
         "user": {
             "id": admin_id,
+            "username": admin.get("username", "akhilyadav"),
             "full_name": admin.get("full_name", "Akhil Yadav"),
             "email": admin.get("email"),
+            "phone": admin.get("phone"),
             "role": admin.get("role", "super_admin"),
             "district": admin.get("district", "अयोध्या")
         }

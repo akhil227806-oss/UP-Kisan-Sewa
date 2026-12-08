@@ -62,7 +62,7 @@ class TestBackendCore(unittest.TestCase):
     def test_email_template_generation(self):
         html = generate_otp_email_html("489201", "रामेश्वर यादव")
         self.assertIn("489201", html)
-        self.assertIn("अवध किसान सेवा", html)
+        self.assertIn("नरेंद्र कृषि", html)
         self.assertIn("10 मिनट", html)
 
     def test_settings_loaded(self):

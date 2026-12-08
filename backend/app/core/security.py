@@ -22,13 +22,15 @@ def hash_password(password: str) -> str:
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    """Verify password hash against plain text password."""
+    """Verify password hash against plain text password (supports dynamic PBKDF2 iterations)."""
     try:
         parts = hashed_password.split("$")
         if len(parts) == 3:
+            header_parts = parts[0].split(":")
+            iterations = int(header_parts[2]) if len(header_parts) >= 3 and header_parts[2].isdigit() else 100000
             salt = parts[1]
             stored_key = parts[2]
-            computed = hashlib.pbkdf2_hmac("sha256", plain_password.encode("utf-8"), salt.encode("utf-8"), 100000)
+            computed = hashlib.pbkdf2_hmac("sha256", plain_password.encode("utf-8"), salt.encode("utf-8"), iterations)
             return hmac.compare_digest(stored_key, computed.hex())
         return False
     except Exception:

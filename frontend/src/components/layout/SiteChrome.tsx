@@ -32,6 +32,24 @@ import { useAuth } from "@/lib/auth";
 import { GoogleTranslateWidget } from "./GoogleTranslateWidget";
 import { KisanChatbot } from "@/components/chat/KisanChatbot";
 
+let pageVisitHitPromise: Promise<number | null> | null = null;
+
+function hitVisitorOncePerLoad(): Promise<number | null> {
+  if (!pageVisitHitPromise) {
+    pageVisitHitPromise = fetch("/api/v1/visitors/hit", {
+      method: "POST",
+      cache: "no-store",
+      headers: { "Cache-Control": "no-cache" },
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) =>
+        data && typeof data.total_visitors === "number" ? data.total_visitors : null
+      )
+      .catch(() => null);
+  }
+  return pageVisitHitPromise;
+}
+
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const { t, lang, setLang, fontSize, setFontSize } = useI18n();
   const { user, logout } = useAuth();
@@ -42,23 +60,28 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
   const [expandedMobile, setExpandedMobile] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchCategory, setSearchCategory] = useState("all");
-  const [visitorCount, setVisitorCount] = useState<number>(0);
+  const [visitorCount, setVisitorCount] = useState<number | null>(null);
 
   useEffect(() => {
-    fetch("/api/v1/visitors/hit", { method: "POST" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (data && typeof data.total_visitors === "number") {
-          setVisitorCount(data.total_visitors);
-          localStorage.setItem("nk_visitor_count", String(data.total_visitors));
-        }
-      })
-      .catch(() => {
-        const cached = Number(localStorage.getItem("nk_visitor_count") || "0");
-        const next = cached + 1;
-        setVisitorCount(next);
-        localStorage.setItem("nk_visitor_count", String(next));
-      });
+    const cached = Number(localStorage.getItem("nk_visitor_count") || "0");
+    if (cached > 0) setVisitorCount(cached);
+
+    hitVisitorOncePerLoad().then((dbCount) => {
+      if (typeof dbCount === "number" && dbCount > 0) {
+        setVisitorCount(dbCount);
+        localStorage.setItem("nk_visitor_count", String(dbCount));
+      } else {
+        fetch("/api/v1/visitors", { cache: "no-store" })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => {
+            if (d && typeof d.total_visitors === "number") {
+              setVisitorCount(d.total_visitors);
+              localStorage.setItem("nk_visitor_count", String(d.total_visitors));
+            }
+          })
+          .catch(() => {});
+      }
+    });
   }, []);
 
   const handleSearch = (e: React.FormEvent) => {
@@ -184,14 +207,21 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
             </span>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 sm:gap-4 w-full sm:w-auto">
             {/* Helpline quick link */}
             <a
-              href="tel:18001801551"
+              href="tel:18001804229"
               className="inline-flex items-center gap-1.5 text-white/95 hover:text-[#fef08a] transition-colors"
             >
               <Phone className="size-3.5" />
-              <span>1800-180-1551 ({lang === "hi" ? "टोल-फ्री" : "Toll-Free"})</span>
+              <span>NDUAT ATIC: 1800-180-4229</span>
+            </a>
+            <span className="text-white/40 hidden md:inline">|</span>
+            <a
+              href="tel:18001801551"
+              className="hidden md:inline-flex items-center gap-1.5 text-white/95 hover:text-[#fef08a] transition-colors"
+            >
+              <span>KCC: 1800-180-1551</span>
             </a>
 
             {/* Font size controller */}
@@ -351,7 +381,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
                     <div className="size-6 bg-[#15803d] text-white rounded-full flex items-center justify-center text-xs font-bold">
                       {user.full_name ? user.full_name.charAt(0).toUpperCase() : "U"}
                     </div>
-                    <span className="max-w-[130px] truncate">{user.full_name}</span>
+                    <span className="max-w-[75px] sm:max-w-[130px] truncate">{user.full_name}</span>
                     <ChevronDown className={clsx("size-3.5 transition-transform", userMenuOpen && "rotate-180")} />
                   </button>
 
@@ -1005,7 +1035,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
                     rel="noopener noreferrer"
                     className="hover:text-[#fef08a] transition-colors flex items-center justify-between"
                   >
-                    <span>NDUAT अयोध्या</span>
+                    <span>{lang === "hi" ? "NDUAT अयोध्या" : "NDUAT Ayodhya"}</span>
                     <ExternalLink className="size-3" />
                   </a>
                 </li>
@@ -1064,20 +1094,29 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
                 </li>
               </ul>
 
-              <div className="bg-[#15803d] p-3 rounded-lg border border-[#86efac]/30">
-                <p className="text-xs font-bold text-[#fef08a] flex items-center gap-1">
-                  <Phone className="size-3.5" />
-                  {t("footer.helplineTitle")}
-                </p>
-                <p className="text-lg font-extrabold text-white mt-0.5">1800-180-1551</p>
-                <p className="text-[11px] text-white/70">{t("footer.helplineHours")}</p>
+              <div className="bg-[#15803d] p-3 rounded-lg border border-[#86efac]/30 space-y-2">
+                <div>
+                  <p className="text-[11px] font-bold text-[#fef08a] flex items-center gap-1">
+                    <Phone className="size-3" />
+                    {lang === "hi" ? "NDUAT ATIC किसान हेल्पलाइन" : "NDUAT ATIC Farmer Helpline"}
+                  </p>
+                  <p className="text-base font-extrabold text-white">1800-180-4229</p>
+                </div>
+                <div className="pt-1.5 border-t border-white/15">
+                  <p className="text-[11px] font-bold text-[#fef08a] flex items-center gap-1">
+                    <Phone className="size-3" />
+                    {t("footer.helplineTitle")}
+                  </p>
+                  <p className="text-base font-extrabold text-white">1800-180-1551</p>
+                  <p className="text-[10px] text-white/75">{t("footer.helplineHours")}</p>
+                </div>
               </div>
 
               {/* Total Visitors Badge right below Kisan Call Centre */}
               <div className="mt-3">
                 <div className="w-full inline-flex items-center justify-center gap-2 bg-[#fde047] text-[#14532d] font-black text-xs sm:text-sm px-4 py-2 rounded-md shadow-sm border border-[#facc15] tracking-wide">
                   <span>{lang === "hi" ? "कुल आगंतुक:" : "Total Visitors:"}</span>
-                  <span className="font-mono">{visitorCount}</span>
+                  <span className="font-mono">{visitorCount !== null ? visitorCount : "…"}</span>
                 </div>
               </div>
             </div>

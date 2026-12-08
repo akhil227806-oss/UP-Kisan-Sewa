@@ -6,6 +6,9 @@
 
 # deps & build
 node_modules/
+.next/
+frontend/.next/
+frontend/out/
 frontend/dist/
 backend/.venv/
 backend/venv/
@@ -25,8 +28,9 @@ Thumbs.db
 .vscode/
 *.log
 
-# uploads / local data
+# uploads / local data / large reference books
 uploads/
+ManjushaBookPart_*.pdf
 data/imports/
 *.xlsx
 !data/templates/**

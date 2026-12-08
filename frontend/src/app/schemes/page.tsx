@@ -13,9 +13,9 @@ import { useI18n } from "@/lib/i18n";
 const SCHEME_IMAGES: Record<string, string> = {
   "pm-kisan": "/schemes/pm-kisan.jpg",
   "pmfby": "/schemes/pmfby.jpg",
-  "kusum-solar-pump": "/schemes/solar-pump.jpg",
+  "kusum-solar-pump": "/manjusha/solar-pump-kusum.jpg",
   "up-khet-talab": "/schemes/khet-talab.jpg",
-  "krishi-yantrikaran-token": "/schemes/mechanization.jpg",
+  "krishi-yantrikaran-token": "/manjusha/zero-till-drill.jpg",
 };
 
 export default function SchemesPage() {
@@ -36,10 +36,12 @@ export default function SchemesPage() {
             category_id: s.category || "central",
             category_hi: s.category_hi || "केन्द्रीय योजना",
             benefit: s.benefit || "",
+            benefit_en: s.benefit_en || s.benefit || "",
             eligibility: s.eligibility || "",
+            eligibility_en: s.eligibility_en || s.eligibility || "",
             officialLink: s.officialLink || "https://agriculture.up.gov.in/",
-            source: s.source || "उ.प्र. कृषि विभाग",
-            updatedAt: "2026-11-22",
+            source: s.source || "UP Dept. of Agriculture",
+            updatedAt: "2026-04-01",
           }));
           setLiveSchemes(mapped);
         }
@@ -64,10 +66,12 @@ export default function SchemesPage() {
       category_id: "central",
       category_hi: "केन्द्रीय योजना",
       benefit: "पात्र कृषक परिवारों को ₹6,000 प्रति वर्ष (₹2,000 की 3 समान किस्तों में) प्रत्यक्ष लाभ अंतरण (DBT)।",
+      benefit_en: "₹6,000 per year income support paid in three equal ₹2,000 installments directly via Aadhaar-seeded DBT.",
       eligibility: "भूमिधर कृषक परिवार जिनके नाम पर खेती योग्य भूमि का वैध भू-अभिलेख दर्ज हो।",
+      eligibility_en: "Landholding farmer families with valid cultivable land ownership records (Khatauni) and completed e-KYC.",
       officialLink: "https://pmkisan.gov.in/",
-      source: "कृषि एवं किसान कल्याण मंत्रालय, भारत सरकार",
-      updatedAt: "2026-03-01",
+      source: "Ministry of Agriculture & Farmers Welfare, GoI",
+      updatedAt: "2026-04-01",
     },
     {
       slug: "pmfby",
@@ -76,22 +80,26 @@ export default function SchemesPage() {
       category_id: "insurance",
       category_hi: "फसल बीमा",
       benefit: "प्राकृतिक आपदाओं, कीट व रोगों से फसल नुकसान होने पर वित्तीय सुरक्षा। खरीफ में 2%, रबी में 1.5% प्रीमियम।",
+      benefit_en: "Comprehensive financial shield against drought, hailstorm, flood & pest losses. Farmer pays max 2% (Kharif) and 1.5% (Rabi) premium.",
       eligibility: "अधिसूचित क्षेत्रों में अधिसूचित फसलें उगाने वाले सभी कृषक (ऋणी व गैर-ऋणी)।",
+      eligibility_en: "All farmers (loanee KCC holders and non-loanee cultivators) growing notified crops in notified UP districts.",
       officialLink: "https://pmfby.gov.in/",
-      source: "कृषि मंत्रालय, भारत सरकार",
-      updatedAt: "2026-02-28",
+      source: "Ministry of Agriculture & Farmers Welfare, GoI",
+      updatedAt: "2026-04-01",
     },
     {
       slug: "kusum-solar-pump",
       name_hi: "पीएम कुसुम योजना (सोलर सिंचाई पंप योजना)",
-      name_en: "PM KUSUM Solar Pump Scheme",
+      name_en: "PM KUSUM Solar Irrigation Pump Scheme",
       category_id: "irrigation",
       category_hi: "सिंचाई एवं ऊर्जा",
-      benefit: "कृषि कार्य हेतु 2 एचपी से 10 एचपी तक के सोलर पंप स्थापना पर 60% तक भारी सरकारी अनुदान।",
+      benefit: "मंजूषा अध्याय 107 अनुसार 2, 3, 5 व 7.5 HP सोलर पंप स्थापना पर कुल 60% अनुदान (30% केंद्र + 30% राज्य); 10 HP पर 7.5 HP समतुल्य अनुदान।",
+      benefit_en: "Per Manjusha Ch. 107: Total 60% subsidy (30% Central + 30% State) on standalone 2, 3, 5 & 7.5 HP solar pumps across all UP districts; 10 HP units get subsidy equivalent to 7.5 HP.",
       eligibility: "उत्तर प्रदेश के पंजीकृत किसान जिनके पास सिंचाई हेतु बोरवेल उपलब्ध हो।",
+      eligibility_en: "Registered UP farmers with an eligible borewell seeking to replace diesel pumps or energize unirrigated farmland.",
       officialLink: "https://agriculture.up.gov.in/",
-      source: "कृषि विभाग, उत्तर प्रदेश सरकार",
-      updatedAt: "2026-03-05",
+      source: "Krishi Gyan Manjusha Part II (Ch. 107) / UP Agriculture Dept",
+      updatedAt: "2026-04-01",
     },
     {
       slug: "up-khet-talab",
@@ -100,22 +108,26 @@ export default function SchemesPage() {
       category_id: "state",
       category_hi: "राज्य योजना",
       benefit: "खेत में तालाब निर्माण पर 50% अनुदान (अधिकतम ₹1,05,000 तक डीबीटी द्वारा)।",
+      benefit_en: "50% state subsidy (up to ₹1,05,000 via DBT) for rainwater-harvesting farm pond excavation across Uttar Pradesh.",
       eligibility: "बुंदेलखंड एवं उत्तर प्रदेश के सभी जनपदों के लघु व सीमांत किसान।",
+      eligibility_en: "Registered UP farmers in Bundelkhand and water-stressed blocks registered on the UP Agriculture portal.",
       officialLink: "https://agriculture.up.gov.in/",
-      source: "कृषि विभाग, उत्तर प्रदेश सरकार",
-      updatedAt: "2026-03-02",
+      source: "Department of Agriculture, Govt. of Uttar Pradesh",
+      updatedAt: "2026-04-01",
     },
     {
       slug: "krishi-yantrikaran-token",
       name_hi: "कृषि यंत्रीकरण एवं कस्टम हायरिंग सेंटर अनुदान",
-      name_en: "Farm Mechanization Subsidy",
+      name_en: "UP Farm Mechanization & CHC Subsidy",
       category_id: "subsidy",
       category_hi: "यंत्र अनुदान",
-      benefit: "ट्रैक्टर चालित कृषि यंत्रों पर 40% से 50% तक सरकारी अनुदान।",
+      benefit: "सुपर सीडर, हैप्पी सीडर, जीरो टिल ड्रिल व रोटावेटर जैसे यंत्रों पर 40% से 50% तक सरकारी अनुदान।",
+      benefit_en: "40% to 50% direct subsidy via token e-lottery on Super Seeder, Happy Seeder, Zero Till Drill, Rotavator, and Laser Levelers.",
       eligibility: "उ.प्र. पारदर्शी किसान सेवा पोर्टल पर पंजीकृत किसान।",
+      eligibility_en: "Farmers registered on UP Agriculture's Pardarshi Kisan Sewa portal (upagripardarshi.gov.in / agriculture.up.gov.in).",
       officialLink: "https://agriculture.up.gov.in/",
-      source: "कृषि विभाग, उत्तर प्रदेश",
-      updatedAt: "2026-03-01",
+      source: "Department of Agriculture, Uttar Pradesh",
+      updatedAt: "2026-04-01",
     },
   ];
 
@@ -212,7 +224,7 @@ export default function SchemesPage() {
                       {lang === "hi" ? "अनुदान एवं लाभ:" : "Benefits & Subsidy:"}
                     </strong>
                     <p className="text-[#374151] bg-[#f0fdf4] p-2.5 rounded-lg border border-[#bbf7d0] leading-relaxed">
-                      {scheme.benefit}
+                      {lang === "hi" ? scheme.benefit : (scheme.benefit_en || scheme.benefit)}
                     </p>
                   </div>
 
@@ -220,7 +232,9 @@ export default function SchemesPage() {
                     <strong className="text-[#14532d] block mb-0.5">
                       {lang === "hi" ? "पात्रता मानदंड:" : "Eligibility Criteria:"}
                     </strong>
-                    <p className="text-[#4b5563] leading-relaxed">{scheme.eligibility}</p>
+                    <p className="text-[#4b5563] leading-relaxed">
+                      {lang === "hi" ? scheme.eligibility : (scheme.eligibility_en || scheme.eligibility)}
+                    </p>
                   </div>
                 </CardContent>
               </div>
